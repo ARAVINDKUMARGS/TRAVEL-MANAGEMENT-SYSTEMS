@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organize your travel essentials with Voyage Luxe Travel Checklist.">
+
+    <title>Travel Checklist | Voyage Luxe</title>
+
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/checklist.css">
+
+    <script src="js/checklist.js" defer></script>
+</head>
+
+<body>
+
+    <header class="check-header">
+        <a href="index.html" class="brand">voyage<span>luxe</span></a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="trip-planner.html">Trip Planner</a>
+            <a href="travel-checklist.html" class="active">Checklist</a>
+        </nav>
+    </header>
+
+    <main class="check-container">
+
+        <section class="check-hero">
+            <p class="eyebrow">PREPARE FOR YOUR JOURNEY</p>
+            <h1>Your Travel <span>Checklist.</span></h1>
+            <p>Pack smart, travel light, and never forget an essential.</p>
+        </section>
+
+        <section class="progress-card">
+            <div class="progress-info">
+                <div>
+                    <h2>Your Packing Progress</h2>
+                    <p id="progress-text">0 of 0 items completed</p>
+                </div>
+                <strong id="progress-percent">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="checklist-card">
+
+            <div class="list-heading">
+                <div>
+                    <p class="eyebrow">YOUR TRAVEL ESSENTIALS</p>
+                    <h2>What to Pack</h2>
+                </div>
+                <button id="clear-completed" type="button">
+                    Clear completed
+                </button>
+            </div>
+
+            <form id="item-form">
+                <input
+                    type="text"
+                    id="item-input"
+                    placeholder="Add an item to your checklist..."
+                    required
+                    maxlength="80"
+                >
+
+                <select id="item-category" required>
+                  <option value="Documents">Documents</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Personal Care">Personal Care</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                 <button type="submit">+ Add Item</button>
+            </form>
+
+            <div class="category-filters">
+                <button class="filter active" data-category="All" type="button">All</button>
+                <button class="filter" data-category="Documents" type="button">Documents</button>
+                <button class="filter" data-category="Clothing" type="button">Clothing</button>
+                <button class="filter" data-category="Electronics" type="button">Electronics</button>
+                <button class="filter" data-category="Personal Care" type="button">Personal Care</button>
+            </div>
+
+            <div id="checklist-items" class="checklist-items">
+                <p class="empty-message">Your checklist is empty. Add your first item!</p>
+            </div>
+
+        </section>
+
+        <p class="footer-note">
+            ✦ Travel beautifully. Leave nothing behind.
+        </p>
+
+    </main>
+
+</body>
+</html>

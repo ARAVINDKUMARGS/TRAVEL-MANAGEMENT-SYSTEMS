@@ -1,0 +1,488 @@
+
+/* ==========================================
+   VOYAGE LUXE - TRAVEL CHECKLIST
+   Complete Responsive Styling
+========================================== */
+
+/* ROOT VARIABLES */
+
+:root {
+    --navy: #0b1120;
+    --navy-light: #151f32;
+    --gold: #d6b77a;
+    --gold-light: #ead5a5;
+    --white: #ffffff;
+    --muted: #a6adbb;
+    --border: rgba(214, 183, 122, 0.2);
+}
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.check-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy);
+}
+
+.brand {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.check-header nav {
+    display: flex;
+    gap: 28px;
+}
+
+.check-header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.check-header nav a:hover,
+.check-header nav a.active {
+    color: var(--gold);
+}
+
+/* MAIN CONTAINER */
+
+.check-container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 65px auto;
+}
+
+/* HERO SECTION */
+
+.check-hero {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.check-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    margin-bottom: 15px;
+}
+
+.check-hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.check-hero > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PROGRESS CARD AND CHECKLIST CARD */
+
+.progress-card,
+.checklist-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+/* PROGRESS INFORMATION */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.progress-info h2,
+.list-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.progress-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#progress-percent {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 600;
+}
+
+/* PROGRESS BAR */
+
+.progress-track {
+    height: 9px;
+    background: var(--navy);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* CHECKLIST HEADING */
+
+.list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.list-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+/* CLEAR COMPLETED BUTTON */
+
+#clear-completed {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+#clear-completed:hover {
+    color: var(--gold-light);
+}
+
+/* ADD ITEM FORM */
+
+#item-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#item-input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--white);
+    outline: none;
+    font-size: 14px;
+}
+
+#item-input:focus {
+    border-color: var(--gold);
+}
+
+#item-input::placeholder {
+    color: #737d8e;
+}
+
+/* CATEGORY SELECT DROPDOWN */
+
+#item-category {
+    padding: 12px 14px;
+    background: var(--navy);
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#item-category option {
+    background: var(--navy-light);
+    color: var(--white);
+}
+
+/* ADD ITEM BUTTON */
+
+#item-form button {
+    background: var(--gold);
+    color: var(--navy);
+    border: 1px solid var(--gold);
+    padding: 0 22px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#item-form button:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+/* ==========================================
+   CATEGORY FILTER BUTTONS
+========================================== */
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* Normal Filter Button */
+
+.category-filters .filter {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #151f32 !important;
+    background-color: #151f32 !important;
+    color: #d6b77a !important;
+    border: 1px solid #d6b77a !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+/* Filter Hover */
+
+.category-filters .filter:hover {
+    background: #d6b77a !important;
+    background-color: #d6b77a !important;
+    color: #0b1120 !important;
+    border-color: #d6b77a !important;
+    transform: translateY(-2px);
+}
+
+/* Active Filter */
+
+.category-filters .filter.active {
+    background: #d6b77a !important;
+    background-color: #d6b77a !important;
+    color: #0b1120 !important;
+    border: 1px solid #d6b77a !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(214, 183, 122, 0.2);
+}
+
+/* CHECKLIST ITEMS CONTAINER */
+
+.checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* SINGLE CHECKLIST ITEM */
+
+.check-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.check-item:hover {
+    border-color: var(--gold);
+}
+
+/* ITEM CONTENT */
+
+.item-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ITEM CHECKBOX */
+
+.item-content input {
+    accent-color: var(--gold);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* ITEM NAME */
+
+.item-content span {
+    font-size: 14px;
+}
+
+/* COMPLETED ITEM */
+
+.check-item.completed .item-content span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* ITEM CATEGORY LABEL */
+
+.item-category {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* DELETE BUTTON */
+
+.delete-item {
+    background: transparent;
+    border: none;
+    color: #d78c8c;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 5px;
+    transition: 0.3s ease;
+}
+
+.delete-item:hover {
+    color: #ff6b6b;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.footer-note {
+    text-align: center;
+    color: var(--gold);
+    font-size: 13px;
+    margin-top: 35px;
+    padding-bottom: 20px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 650px) {
+
+    .check-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .check-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .check-container {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .progress-card,
+    .checklist-card {
+        padding: 20px;
+    }
+
+    #item-form {
+        flex-direction: column;
+    }
+
+    #item-form button {
+        padding: 14px;
+    }
+
+    #item-category {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .list-heading {
+        gap: 10px;
+    }
+
+    .check-item {
+        padding: 12px;
+    }
+
+    .category-filters {
+        gap: 8px;
+    }
+
+    .category-filters .filter {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .check-hero h1 {
+        font-size: 34px;
+    }
+
+    .progress-info h2,
+    .list-heading h2 {
+        font-size: 19px;
+    }
+
+    .category-filters .filter {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+}
