@@ -1,0 +1,373 @@
+﻿
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0B1426;
+    --navbar: #142440;
+    --card: #172842;
+    --gold: #D6B56D;
+    --white: #FFFFFF;
+    --grey: #C5CBD5;
+    --border: #2A3B55;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+/* Navbar */
+
+.navbar {
+    background: var(--navbar);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #142440, #0B1426);
+}
+
+.tagline {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 12px 0;
+}
+
+.hero p:last-child {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.trip-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.trip-info h2 {
+    font-size: 23px;
+}
+
+.trip-info p {
+    color: var(--grey);
+    font-size: 13px;
+}
+
+.trip-badge {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+/* Day Tabs */
+
+.day-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.day-btn {
+    background: var(--navbar);
+    color: var(--grey);
+    border: 1px solid var(--border);
+    padding: 11px 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.day-btn:hover,
+.day-btn.active {
+    background: var(--gold);
+    color: #172033;
+    border-color: var(--gold);
+}
+
+/* Section Heading */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.section-heading span {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+/* Activity Cards */
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.activity-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.activity-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.activity-time {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.activity-number {
+    color: var(--gold);
+    font-size: 12px;
+    background: #293650;
+    padding: 5px 11px;
+    border-radius: 20px;
+}
+
+.activity-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.activity-card p {
+    color: var(--grey);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.location {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid #9D5B5B;
+    color: #FF9999;
+    padding: 7px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background: #713838;
+}
+
+/* Add Activity Form */
+
+.add-section {
+    margin-top: 65px;
+    padding: 30px;
+    background: var(--navbar);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: var(--grey);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: inherit;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.add-btn {
+    margin-top: 22px;
+    padding: 12px 25px;
+    background: var(--gold);
+    color: #172033;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #E9CA8B;
+    transform: translateY(-2px);
+}
+
+.empty-message {
+    color: var(--grey);
+    text-align: center;
+    padding: 35px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    grid-column: 1 / -1;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--navbar);
+    color: var(--grey);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* Responsive Design */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 55px 15px;
+    }
+
+    .container {
+        padding: 30px 16px;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .add-section {
+        padding: 20px;
+    }
+}
