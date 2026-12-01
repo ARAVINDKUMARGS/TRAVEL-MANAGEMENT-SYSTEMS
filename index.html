@@ -3,496 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner | Contact</title>
 
-    <title>LuxeVoyage | Contact</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="./theme.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="nav-container">
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#" class="logo">
+        <span class="plane">✈</span>
+        <span>Travel Planner
+            <small>Explore • Plan • Discover</small>
+        </span>
+    </a>
 
-            <a href="#" class="logo">
-                <span class="logo-icon">✦</span>
-                LuxeVoyage
-            </a>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Packages</a>
+        <a href="#contact" class="active">Contact</a>
+    </div>
 
-            <button class="menu-toggle" id="menuToggle">☰</button>
+    <a href="#contact-form" class="nav-button">✈ Plan Your Trip</a>
+</nav>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Destinations</a></li>
-                <li><a href="#">Packages</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#" class="active">Contact</a></li>
-            </ul>
+<!-- HERO SECTION -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Let's Plan<br>
+            Your Next <span>Adventure</span>
+        </h1>
+        <p>Have questions or feedback? We'd love to hear from you!</p>
+        <div class="hero-line">━━━━━━ ✈</div>
+    </div>
+</header>
 
-            <a href="#messageSection" class="nav-button">
-                Plan Your Trip
-            </a>
+<!-- CONTACT INFORMATION -->
+<section class="contact-section" id="contact">
 
-        </div>
-    </nav>
+    <div class="section-heading">
+        <h2>Get In Touch</h2>
+        <p>Reach out to us through any of the following:</p>
+    </div>
 
+    <div class="contact-cards">
 
-    <!-- HERO -->
-    <section class="hero">
-
-        <div class="hero-content">
-            <span class="hero-tag">LET'S PLAN SOMETHING BEAUTIFUL</span>
-
-            <h1>Contact <span>Us</span></h1>
-
-            <p>
-                Your next unforgettable journey begins with a conversation.
-                Our travel experts are ready to help you explore the world.
-            </p>
-
-            <a href="#experts" class="gold-button">
-                Explore Contact Options →
-            </a>
-        </div>
-
-    </section>
-
-
-    <!-- SECTOR 1: CONTACT TRAVEL EXPERTS -->
-    <section class="experts-section" id="experts">
-
-        <div class="section-heading">
-            <span class="section-label">GET IN TOUCH</span>
-
-            <h2>Contact Our <span>Travel Experts</span></h2>
-
-            <p>
-                Choose your preferred way to connect with our team.
-                We are here to make your travel planning simple.
-            </p>
+        <div class="contact-card">
+            <div class="icon">✉</div>
+            <h3>Email Us</h3>
+            <p>hello@travelplanner.com</p>
         </div>
 
+        <div class="contact-card">
+            <div class="icon">☎</div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
 
-        <div class="experts-grid">
+        <div class="contact-card">
+            <div class="icon">📍</div>
+            <h3>Our Office</h3>
+            <p>123 Travel Street,<br>New Delhi, India</p>
+        </div>
 
-            <!-- EMAIL BOX -->
-            <div class="expert-box">
+        <div class="contact-card">
+            <div class="icon">◷</div>
+            <h3>Working Hours</h3>
+            <p>Mon – Sat: 9AM – 9PM</p>
+        </div>
 
-                <div class="expert-icon">✉</div>
+    </div>
+</section>
 
-                <h3>Email Support</h3>
+<!-- CONTACT FORM -->
+<section class="contact-form-section" id="contact-form">
 
-                <p>
-                    Have questions? Send us an email and
-                    we'll help you plan your journey.
-                </p>
+    <div class="travel-image">
+        <div class="image-text">
+            <h2>Travel<br>More</h2>
+            <p>Explore the world with us.</p>
+        </div>
+    </div>
 
-                <a href="mailto:hello@luxevoyage.com" class="expert-link">
-                    hello@luxevoyage.com
-                </a>
+    <div class="form-content">
+        <h2>Send Us a Message</h2>
+        <p>We'll get back to you as soon as possible.</p>
 
-                <span class="box-bottom">Send an Email →</span>
+        <form id="contactForm">
 
+            <div class="input-row">
+                <input type="text" id="name"
+                    placeholder="Full Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
             </div>
 
+            <select id="subject" required>
+                <option value="">Select Subject</option>
+                <option>Travel Packages</option>
+                <option>Booking Assistance</option>
+                <option>Destination Information</option>
+                <option>Other</option>
+            </select>
 
-            <!-- PHONE BOX -->
-            <div class="expert-box">
+            <textarea id="message"
+                placeholder="Your Message..."
+                rows="5" required></textarea>
 
-                <div class="expert-icon">☎</div>
+            <button type="submit" class="gold-button">
+                ➤ Send Message
+            </button>
 
-                <h3>Call Our Experts</h3>
+            <p id="contactStatus" class="status"></p>
 
-                <p>
-                    Speak directly with our travel consultants
-                    for personalized assistance.
-                </p>
+        </form>
+    </div>
+</section>
 
-                <a href="tel:+919876543210" class="expert-link">
-                    +91 98765 43210
-                </a>
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section">
 
-                <span class="box-bottom">Call Us →</span>
+    <div class="feedback-heading">
+        <h2>Your Feedback Matters</h2>
+        <p>Help us improve and share your experience with us.</p>
+    </div>
 
+    <div class="feedback-container">
+
+        <div class="rating-area">
+            <div class="stars" id="ratingStars">
+                <span data-rating="1">★</span>
+                <span data-rating="2">★</span>
+                <span data-rating="3">★</span>
+                <span data-rating="4">★</span>
+                <span data-rating="5">★</span>
             </div>
 
-=
-            <!-- LOCATION BOX -->
-            <div class="expert-box">
+            <p id="ratingText">Rate Your Experience</p>
+        </div>
 
-                <div class="expert-icon">⌖</div>
+        <form id="feedbackForm" class="feedback-form">
 
-                <h3>Our Location</h3>
+            <textarea id="feedbackMessage"
+                placeholder="Your Feedback..."
+                rows="3" required></textarea>
 
-                <p>
-                    Visit our office to discuss your
-                    travel plans and experiences.
-                </p>
+            <div class="feedback-row">
+                <input type="text" id="feedbackName"
+                    placeholder="Your Name" required>
 
-                <span class="expert-link">
-                    Hyderabad, Telangana, India
+                <button type="submit" class="gold-button">
+                    ☆ Submit Feedback
+                </button>
+            </div>
+
+            <p id="feedbackStatus" class="status"></p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <div class="logo">
+                <span class="plane">✈</span>
+                <span>Travel Planner
+                    <small>Explore • Plan • Discover</small>
                 </span>
-
-                <span class="box-bottom">Visit Our Office →</span>
-
             </div>
-
-
-            <!-- WORKING HOURS BOX -->
-            <div class="expert-box">
-
-                <div class="expert-icon">◷</div>
-
-                <h3>Working Hours</h3>
-
-                <p>
-                    Our support team is available
-                    to assist you with your enquiries.
-                </p>
-
-                <span class="expert-link">
-                    Monday – Saturday
-                </span>
-
-                <span class="box-bottom">
-                    9:00 AM – 6:00 PM
-                </span>
-
-            </div>
-
         </div>
 
-    </section>
-
-
-    <!-- SECTOR 2: SEND MESSAGE -->
-    <section class="message-section" id="messageSection">
-
-        <div class="message-layout">
-
-            <!-- LEFT INFORMATION BOX -->
-            <div class="message-info-box">
-
-                <span class="section-label">PERSONALIZED ASSISTANCE</span>
-
-                <h2>Send Us a <span>Message</span></h2>
-
-                <p>
-                    Planning a vacation, honeymoon, family trip or adventure?
-                    Tell us what you have in mind and our team will help
-                    you create a memorable travel experience.
-                </p>
-
-                <div class="message-benefits">
-
-                    <div class="benefit">
-                        <span class="benefit-icon">✦</span>
-                        <div>
-                            <h4>Personalized Planning</h4>
-                            <p>Travel plans tailored to your preferences.</p>
-                        </div>
-                    </div>
-
-                    <div class="benefit">
-                        <span class="benefit-icon">✦</span>
-                        <div>
-                            <h4>Expert Guidance</h4>
-                            <p>Get help choosing destinations and packages.</p>
-                        </div>
-                    </div>
-
-                    <div class="benefit">
-                        <span class="benefit-icon">✦</span>
-                        <div>
-                            <h4>Reliable Support</h4>
-                            <p>We're here to make your journey easier.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="quote-box">
-                    <span>✧</span>
-                    <p>
-                        "The world is waiting.
-                        Let's make your next journey unforgettable."
-                    </p>
-                </div>
-
-            </div>
-
-
-            <!-- RIGHT FORM BOX -->
-            <div class="message-form-box">
-
-                <div class="form-heading">
-                    <h3>Send Your Enquiry</h3>
-                    <p>Complete the form below to get started.</p>
-                </div>
-
-
-                <form id="contactForm">
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-                            <label for="fullName">Full Name</label>
-
-                            <input type="text"
-                                   id="fullName"
-                                   placeholder="Your full name"
-                                   required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-
-                            <input type="email"
-                                   id="email"
-                                   placeholder="Your email address"
-                                   required>
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-
-                            <input type="tel"
-                                   id="phone"
-                                   placeholder="+91 Your phone number"
-                                   required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="destination">Dream Destination</label>
-
-                            <input type="text"
-                                   id="destination"
-                                   placeholder="Where would you like to go?">
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="tripType">Type of Travel</label>
-
-                        <select id="tripType" required>
-                            <option value="">Choose your travel type</option>
-                            <option>Family Vacation</option>
-                            <option>Honeymoon</option>
-                            <option>Adventure Travel</option>
-                            <option>Solo Travel</option>
-                            <option>Luxury Vacation</option>
-                            <option>Group Travel</option>
-                            <option>Business Travel</option>
-                        </select>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="message">Your Message</label>
-
-                        <textarea id="message"
-                                  rows="5"
-                                  placeholder="Tell us about your travel plans..."
-                                  required></textarea>
-                    </div>
-
-
-                    <button type="submit" class="form-submit">
-                        Submit Enquiry <span>→</span>
-                    </button>
-
-                    <div id="formStatus"></div>
-
-                </form>
-
-            </div>
-
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">Destinations</a>
+            <a href="#">Packages</a>
+            <a href="#contact">Contact</a>
         </div>
 
-    </section>
-
-
-    <!-- SECTOR 3: WHY CONTACT US -->
-    <section class="why-section">
-
-        <div class="section-heading">
-            <span class="section-label">YOUR JOURNEY, OUR PRIORITY</span>
-
-            <h2>Why Choose <span>Our Travel Team?</span></h2>
-
-            <p>
-                We bring together thoughtful planning and personalized
-                assistance to make your travel experience special.
-            </p>
+        <div>
+            <h3>Contact Info</h3>
+            <p>✉ hello@travelplanner.com</p>
+            <p>☎ +91 98765 43210</p>
+            <p>📍 New Delhi, India</p>
         </div>
 
-
-        <div class="why-grid">
-
-            <div class="why-box">
-                <span class="why-number">01</span>
-                <h3>Personal Touch</h3>
-                <p>We understand your interests and create experiences around your preferences.</p>
+        <div>
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#">f</a>
+                <a href="#">◎</a>
+                <a href="#">▶</a>
+                <a href="#">in</a>
             </div>
-
-            <div class="why-box">
-                <span class="why-number">02</span>
-                <h3>Expert Advice</h3>
-                <p>Our team helps you explore destinations and make informed travel choices.</p>
-            </div>
-
-            <div class="why-box">
-                <span class="why-number">03</span>
-                <h3>Easy Planning</h3>
-                <p>We help simplify your planning so you can focus on enjoying your trip.</p>
-            </div>
-
         </div>
 
-    </section>
+    </div>
 
+    <div class="copyright">
+        © 2026 Travel Planner. All rights reserved.
+        | Travel More, Live More ✈
+    </div>
 
-    <!-- SECTOR 4: FAQ -->
-    <section class="faq-section">
+</footer>
 
-        <div class="section-heading">
-            <span class="section-label">QUICK HELP</span>
-
-            <h2>Frequently Asked <span>Questions</span></h2>
-
-            <p>Some helpful answers before you begin your journey.</p>
-        </div>
-
-
-        <div class="faq-container">
-
-            <div class="faq-box">
-                <button class="faq-question">
-                    How can I contact a travel expert?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        You can contact us using the email, phone details,
-                        or enquiry form available on this page.
-                    </p>
-                </div>
-            </div>
-
-
-            <div class="faq-box">
-                <button class="faq-question">
-                    Can I customize my travel package?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        Yes! You can share your preferences with us.
-                        Our travel team can help you plan an itinerary
-                        suited to your interests.
-                    </p>
-                </div>
-            </div>
-
-
-            <div class="faq-box">
-                <button class="faq-question">
-                    How soon will I receive a response?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        Our team aims to respond to enquiries during
-                        our working hours as soon as possible.
-                    </p>
-                </div>
-            </div>
-
-
-            <div class="faq-box">
-                <button class="faq-question">
-                    Can I enquire about group trips?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        Yes. You can contact us regarding family trips,
-                        friends' trips, group travel and special occasions.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer class="footer">
-
-        <div class="footer-container">
-
-            <div class="footer-brand">
-                <a href="#" class="logo">
-                    <span class="logo-icon">✦</span>
-                    LuxeVoyage
-                </a>
-
-                <p>
-                    Discover beautiful destinations, experience
-                    unforgettable moments and travel with confidence.
-                </p>
-            </div>
-
-
-            <div class="footer-links">
-                <h4>Explore</h4>
-                <a href="#">Home</a>
-                <a href="#">Destinations</a>
-                <a href="#">Packages</a>
-                <a href="#">About Us</a>
-            </div>
-
-
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <a href="mailto:hello@luxevoyage.com">Email Us</a>
-                <a href="tel:+919876543210">Call Us</a>
-                <span>Hyderabad, India</span>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2026 LuxeVoyage | All Rights Reserved</p>
-            <p>Travel Beyond Expectations ✦</p>
-        </div>
-
-    </footer>
-
-
-    <button id="backToTop">↑</button>
-
-    <script src="script.js"></script>
-
+<script src="contact.js"></script>
 </body>
 </html>
