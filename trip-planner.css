@@ -1,0 +1,147 @@
+/* ==========================================================
+   Trip Planner & Booking Form - Luxury Travel Theme
+   Midnight Navy & Champagne Gold (same values as the team theme)
+   Everything is prefixed with tp- so it cannot clash with other modules.
+   ========================================================== */
+
+:root{
+  /* Team theme colors and fonts (same names and values as theme.css) */
+  --hm-midnight:#0b1120;
+  --hm-deep-blue:#14243a;
+  --hm-slate-blue:#1b2940;
+  --hm-gold:#d6b36a;
+  --hm-white:#ffffff;
+  --hm-light-grey:#c4ccd8;
+  --hm-body-font:"Poppins","Segoe UI",sans-serif;
+  --hm-display-font:"Playfair Display",Georgia,serif;
+  --hm-container:1200px;
+
+  /* Module-only extras */
+  --tp-error:#ff9a9a;
+  --tp-border:rgba(196,204,216,.28);
+  --tp-gold-border:rgba(214,179,106,.3);
+}
+
+/* Base */
+.tp-page *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.tp-page{
+  margin:0;
+  background:var(--hm-midnight);
+  color:var(--hm-white);
+  font-family:var(--hm-body-font);
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+.tp-page a{color:inherit;text-decoration:none}
+.tp-page button,.tp-page input,.tp-page select{font-family:var(--hm-body-font)}
+.tp-page ::selection{background:var(--hm-gold);color:var(--hm-midnight)}
+.tp-page a:focus-visible,
+.tp-page button:focus-visible,
+.tp-page input:focus-visible,
+.tp-page select:focus-visible{outline:2px solid var(--hm-gold);outline-offset:4px}
+
+.tp-container{width:min(var(--hm-container),calc(100% - 64px));margin-inline:auto}
+
+.tp-skip-link{
+  position:fixed;z-index:20;top:10px;left:10px;padding:10px 15px;
+  transform:translateY(-160%);background:var(--hm-white);color:var(--hm-midnight);
+}
+.tp-skip-link:focus{transform:translateY(0)}
+
+/* Eyebrow label */
+.tp-eyebrow{
+  display:flex;align-items:center;gap:12px;margin:0;
+  color:var(--hm-gold);font-size:10px;font-weight:600;
+  letter-spacing:.19em;line-height:1.6;text-transform:uppercase;
+}
+.tp-eyebrow-line{display:inline-block;width:27px;height:1px;flex:0 0 auto;background:currentColor}
+
+/* Buttons */
+.tp-button{
+  display:inline-flex;min-height:52px;align-items:center;justify-content:center;gap:23px;
+  padding:0 23px;border:1px solid var(--hm-gold);background:var(--hm-gold);color:var(--hm-midnight);
+  font-size:11px;font-weight:600;letter-spacing:.04em;cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.tp-button:hover{transform:translateY(-2px);border-color:var(--hm-white);background:var(--hm-white)}
+.tp-button span{font-size:15px;font-weight:400}
+.tp-button-outline{background:transparent;border-color:var(--hm-gold);color:var(--hm-white)}
+.tp-button-outline:hover{background:var(--hm-gold);border-color:var(--hm-gold);color:var(--hm-midnight)}
+
+/* Header */
+.tp-header{background:var(--hm-deep-blue);border-bottom:1px solid var(--tp-gold-border);position:sticky;top:0;z-index:10}
+.tp-header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.tp-logo{font-family:var(--hm-display-font);font-size:27px;color:var(--hm-gold);letter-spacing:1px;margin:0}
+.tp-nav{display:flex;flex-wrap:wrap;gap:24px}
+.tp-nav a{font-size:13px;color:var(--hm-light-grey);transition:color .2s ease}
+.tp-nav a:hover,.tp-nav a.active{color:var(--hm-gold)}
+
+/* Intro */
+.tp-intro{padding-top:72px;padding-bottom:36px}
+.tp-intro h1{margin:16px 0 12px;font-family:var(--hm-display-font);font-size:clamp(36px,5vw,56px);line-height:1.15;font-weight:600;color:var(--hm-white)}
+.tp-lead{margin:0;max-width:560px;color:var(--hm-light-grey);line-height:1.8}
+
+/* Card */
+.tp-booking{padding-bottom:96px}
+.tp-card{max-width:760px;padding:40px;background:var(--hm-slate-blue);border:1px solid var(--tp-gold-border);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+
+/* Selected hotel strip */
+.tp-hotel{display:flex;flex-direction:column;gap:4px;margin-bottom:28px;padding:16px 18px;border-left:3px solid var(--hm-gold);background:var(--hm-midnight)}
+.tp-hotel[hidden]{display:none}
+.tp-hotel-label{color:var(--hm-gold);font-size:10px;font-weight:600;letter-spacing:.19em;text-transform:uppercase}
+.tp-hotel strong{font-family:var(--hm-display-font);font-size:20px;font-weight:600}
+.tp-hotel span:last-child{color:var(--hm-light-grey);font-size:13px}
+
+/* Form */
+.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tp-field{margin-bottom:22px}
+.tp-field label{display:block;margin-bottom:8px;color:var(--hm-light-grey);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.tp-input{
+  display:block;width:100%;min-height:50px;padding:0 14px;
+  background:var(--hm-midnight);border:1px solid var(--tp-border);border-radius:0;
+  color:var(--hm-white);font-size:14px;transition:border-color .2s ease;
+}
+.tp-input::placeholder{color:var(--hm-light-grey);opacity:.7}
+.tp-input:hover{border-color:var(--hm-gold)}
+.tp-input:focus-visible{outline-offset:2px;border-color:var(--hm-gold)}
+.tp-input[type="date"]{color-scheme:dark}
+select.tp-input option{background:var(--hm-midnight);color:var(--hm-white)}
+.tp-input[aria-invalid="true"]{border-color:var(--tp-error)}
+.tp-error{min-height:18px;margin:6px 0 0;color:var(--tp-error);font-size:12px}
+.tp-actions{margin-top:10px}
+.tp-actions .tp-button{width:100%}
+
+/* Confirmation */
+.tp-confirm{text-align:center}
+.tp-confirm[hidden],.tp-card form[hidden]{display:none}
+.tp-confirm:focus{outline:none}
+.tp-tick{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;margin-bottom:16px;border:2px solid var(--hm-gold);border-radius:50%;color:var(--hm-gold);font-size:28px}
+.tp-confirm h2{margin:0 0 10px;font-family:var(--hm-display-font);font-size:32px;font-weight:600;color:var(--hm-white)}
+.tp-confirm>p{margin:0 auto 24px;max-width:480px;color:var(--hm-light-grey);line-height:1.8}
+.tp-summary{margin:0 0 28px;text-align:left;border-top:1px solid var(--tp-gold-border)}
+.tp-summary div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--tp-border);font-size:14px}
+.tp-summary dt{color:var(--hm-light-grey)}
+.tp-summary dd{margin:0;text-align:right;color:var(--hm-white);font-weight:500}
+
+/* Footer */
+.tp-footer{padding:36px 20px;background:var(--hm-deep-blue);color:var(--hm-light-grey);text-align:center;font-size:12px}
+.tp-footer p{margin:0 0 8px}
+
+/* Responsive */
+@media (max-width:700px){
+  .tp-container{width:min(100% - 40px,var(--hm-container))}
+  .tp-header-inner{flex-wrap:wrap}
+  .tp-logo{font-size:23px}
+  .tp-nav{gap:14px}
+  .tp-nav a{font-size:12px}
+  .tp-intro{padding-top:48px}
+  .tp-card{padding:24px 20px}
+  .tp-row{grid-template-columns:1fr;gap:0}
+  .tp-summary div{flex-direction:column;gap:2px}
+  .tp-summary dd{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  .tp-page *{transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}

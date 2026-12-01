@@ -1,0 +1,122 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-wise Travel Schedule</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">TRAVEL<span>O</span></div>
+        <div class="nav-links">
+            <a href="#schedule">Travel Schedule</a>
+            <a href="#addActivity">Add Activity</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero">
+        <p class="tagline">YOUR JOURNEY, YOUR STORY</p>
+        <h1>Day-wise Travel Schedule</h1>
+        <p>Plan your journey, explore beautiful places and make every day memorable.</p>
+    </header>
+
+    <main class="container" id="schedule">
+
+        <!-- Trip Information -->
+        <section class="trip-info">
+            <div>
+                <h2>Explore Your Trip</h2>
+                <p>Discover your daily travel activities.</p>
+            </div>
+            <div class="trip-badge">✦ Travel Itinerary</div>
+        </section>
+
+        <!-- Day Buttons -->
+        <div class="day-tabs" id="dayTabs">
+            <button class="day-btn active" data-day="1">Day 1</button>
+            <button class="day-btn" data-day="2">Day 2</button>
+            <button class="day-btn" data-day="3">Day 3</button>
+        </div>
+
+        <!-- Activities -->
+        <section class="schedule-section">
+            <div class="section-heading">
+                <div>
+                    <p class="tagline">YOUR DAILY PLAN</p>
+                    <h2 id="dayTitle">Day 1 Activities</h2>
+                </div>
+                <span id="activityCount">3 Activities</span>
+            </div>
+
+            <div id="activityList" class="activity-list"></div>
+        </section>
+
+        <!-- Add Activity Form -->
+        <section class="add-section" id="addActivity">
+            <div class="section-heading">
+                <div>
+                    <p class="tagline">CUSTOMIZE YOUR JOURNEY</p>
+                    <h2>Add New Activity</h2>
+                </div>
+            </div>
+
+            <form id="activityForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="activityName">Activity Name</label>
+                        <input type="text" id="activityName"
+                            placeholder="e.g. Visit Taj Mahal" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityTime">Activity Time</label>
+                        <input type="time" id="activityTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityLocation">Location</label>
+                        <input type="text" id="activityLocation"
+                            placeholder="Enter location" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityDay">Select Day</label>
+                        <select id="activityDay">
+                            <option value="1">Day 1</option>
+                            <option value="2">Day 2</option>
+                            <option value="3">Day 3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="activityDescription">Description</label>
+                        <textarea id="activityDescription"
+                            placeholder="Describe your activity..." required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Activity
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 TravelO | Make Every Journey Memorable</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
