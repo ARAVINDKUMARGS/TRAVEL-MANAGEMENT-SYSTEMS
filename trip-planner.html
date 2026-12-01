@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYAGELUXE | Trip Planner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- All three files (html, css, js) sit in the SAME folder -->
+<link rel="stylesheet" href="trip-planner.css">
+</head>
+<body class="tp-page">
+
+<a class="tp-skip-link" href="#booking">Skip to booking form</a>
+
+<header class="tp-header">
+  <div class="tp-container tp-header-inner">
+    <a class="tp-logo" href="index.html">VOYAGELUXE.</a>
+    <nav class="tp-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="trip-planner.html" class="active" aria-current="page">Trip Planner</a>
+      <a href="hotels.html">Hotels</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tp-container tp-intro">
+    <p class="tp-eyebrow"><span class="tp-eyebrow-line"></span>Plan &amp; Book</p>
+    <h1>Book Your Trip</h1>
+    <p class="tp-lead">Tell us who is travelling and when. We will confirm your booking instantly.</p>
+  </section>
+
+  <section class="tp-container tp-booking" id="booking">
+    <div class="tp-card">
+
+      <!-- Filled by JS when a hotel was chosen on the Hotels page -->
+      <div class="tp-hotel" id="selectedHotel" hidden>
+        <span class="tp-hotel-label">Your selected stay</span>
+        <strong id="hotelName"></strong>
+        <span id="hotelDetails"></span>
+      </div>
+
+      <form id="bookingForm" novalidate>
+
+        <div class="tp-field">
+          <label for="guestName">Guest Name</label>
+          <input class="tp-input" type="text" id="guestName" name="guestName"
+                 placeholder="Enter your full name" autocomplete="name"
+                 aria-describedby="guestNameError" required>
+          <p class="tp-error" id="guestNameError"></p>
+        </div>
+
+        <div class="tp-row">
+          <div class="tp-field">
+            <label for="checkin">Check-in Date</label>
+            <input class="tp-input" type="date" id="checkin" name="checkin"
+                   aria-describedby="checkinError" required>
+            <p class="tp-error" id="checkinError"></p>
+          </div>
+
+          <div class="tp-field">
+            <label for="checkout">Check-out Date</label>
+            <input class="tp-input" type="date" id="checkout" name="checkout"
+                   aria-describedby="checkoutError" required>
+            <p class="tp-error" id="checkoutError"></p>
+          </div>
+        </div>
+
+        <div class="tp-field">
+          <label for="guests">Number of Guests</label>
+          <select class="tp-input" id="guests" name="guests"
+                  aria-describedby="guestsError" required>
+            <option value="">Select number of guests</option>
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+            <option value="6">6 Guests</option>
+            <option value="7">7 Guests</option>
+            <option value="8">8 Guests</option>
+            <option value="9">9 Guests</option>
+            <option value="10">10 Guests</option>
+          </select>
+          <p class="tp-error" id="guestsError"></p>
+        </div>
+
+        <div class="tp-actions">
+          <button type="submit" class="tp-button">Book Trip <span>&rarr;</span></button>
+        </div>
+      </form>
+
+      <!-- Shown after a successful booking -->
+      <div class="tp-confirm" id="confirmation" role="status" tabindex="-1" hidden>
+        <div class="tp-tick" aria-hidden="true">&#10003;</div>
+        <h2>Booking Confirmed</h2>
+        <p id="confirmMessage"></p>
+        <dl class="tp-summary" id="confirmDetails"></dl>
+        <button type="button" class="tp-button tp-button-outline" id="newBooking">Book Another Trip</button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="tp-footer">
+  <p class="tp-logo">VOYAGELUXE.</p>
+  <p>&copy; 2026 VOYAGELUXE. | The Traveller Planner Website</p>
+</footer>
+
+<script src="trip-planner.js"></script>
+</body>
+</html>
