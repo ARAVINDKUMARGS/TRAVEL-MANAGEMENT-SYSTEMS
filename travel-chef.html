@@ -1,152 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover delicious local food and culinary experiences with Voyage Luxe Travel Chef.">
+  <meta name="description" content="Discover local food, signature dishes, cuisines, and Veg/Non-Veg recommendations across destinations with Voyage Luxe Travel Chef.">
   <title>Travel Chef | Voyage Luxe</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/travel-chef.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
   <script src="js/travel-chef.js" defer></script>
 </head>
-<body>
+<body data-page="travel-chef">
+  <a class="vl-skip-link" href="#food-explorer">Skip to food explorer</a>
+  <header id="vl-header"></header>
 
-  
-<header class="hm-header">
-  <div class="hm-container hm-header-inner">
-    <a class="hm-brand" href="index.html" aria-label="Voyage Luxe home">
-      <img src="images/brand-mark.svg" alt="" width="34" height="34">
-      <a href="index.html" class="tc-logo">
-         voyage<span class="tc-logo-light">luxe</span>
-      </a>
-    </a>
-
-    <button class="hm-menu-toggle" type="button"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-      aria-label="Open navigation">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="hm-navigation" id="primary-navigation" aria-label="Main navigation">
-      <a class="hm-nav-link" href="index.html">Home</a>
-      <a class="hm-nav-link" href="index.html#destinations">Explore destinations</a>
-      <a class="hm-nav-link" href="trip-planner.html">Trip planner</a>
-      <a class="hm-nav-link" href="budget.html">Budget</a>
-      <a class="hm-nav-link" href="schedule.html">Schedule</a>
-      <a class="hm-nav-link" href="hotels.html">Hotels</a>
-      <a class="hm-nav-link hm-nav-active" href="travel-chef.html">Travel chef</a>
-      <a class="hm-nav-link" href="response.html">Contact</a>
-      <a class="hm-nav-link hm-profile-link" href="response.html">Login / Profile</a>
-    </nav>
-  </div>
-</header>
-
-
-  <main>
-    <section class="tc-hero">
-      <div class="tc-hero-overlay"></div>
-      <div class="tc-container tc-hero-content">
-        <p class="tc-eyebrow">A TASTE OF EVERY JOURNEY</p>
-        <h1>Discover the World<br>One <em>Bite</em> at a Time.</h1>
-        <p>Explore local cuisines, discover famous dishes, and make every journey a delicious experience.</p>
-        <a href="#food-explorer" class="tc-button">Explore Food ↓</a>
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">A Taste of Every Journey</p>
+        <h1>Travel Chef &amp; <em>Local Cuisine</em></h1>
+        <p>
+          Explore iconic regional specialties, search by country or cuisine, filter dietary options,
+          and pair delicious dining experiences with your Voyage Luxe itinerary.
+        </p>
       </div>
     </section>
 
-    <section class="tc-intro tc-section">
-      <div class="tc-container tc-intro-grid">
-        <div>
-          <p class="tc-eyebrow tc-dark-eyebrow">THE ART OF FOOD TRAVEL</p>
-          <h2>Every destination<br>has a <em>flavor.</em></h2>
-        </div>
-        <p>Food is an important part of discovering a new culture. From traditional street food to iconic local dishes, explore the tastes that make every destination special.</p>
-      </div>
-    </section>
-
-    <section class="tc-explorer tc-section" id="food-explorer">
-      <div class="tc-container">
-        <div class="tc-section-heading">
-          <p class="tc-eyebrow tc-dark-eyebrow">EXPLORE LOCAL CUISINES</p>
-          <h2>Find Your Next <em>Favorite Dish.</em></h2>
-          <p>Choose a destination and discover its signature food.</p>
+    <section class="vl-section vl-section-cream" id="food-explorer">
+      <div class="vl-container">
+        <div class="vl-section-header" style="margin-bottom:20px;">
+          <div>
+            <p class="vl-eyebrow">Culinary Explorer</p>
+            <h2>Find Your Next <em>Signature Dish</em></h2>
+          </div>
+          <p style="font-size:13px;color:var(--vl-muted);margin:0;">
+            Showing <strong id="food-count">0</strong> dishes
+          </p>
         </div>
 
-        <div class="tc-search">
-          <input type="search" id="food-search" placeholder="Search dishes or countries...">
-          <select id="country-filter">
-            <option value="all">All Countries</option>
-            <option value="Pakistan">Pakistan</option>
-            <option value="Italy">Italy</option>
-            <option value="Japan">Japan</option>
-            <option value="Turkey">Turkey</option>
-            <option value="Mexico">Mexico</option>
-            <option value="India">India</option>
-          </select>
-          <button type="button" id="food-search-btn">Search ↗</button>
+        <div class="tc-filter-bar">
+          <form class="tc-filter-grid" id="food-filter-form">
+            <div class="vl-field">
+              <label class="vl-label" for="food-search">Search Dishes</label>
+              <input class="vl-input" type="search" id="food-search" placeholder="Search dish, country, or cuisine...">
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="country-filter">Country</label>
+              <select class="vl-select" id="country-filter">
+                <option value="all">All Countries</option>
+              </select>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="cuisine-filter">Cuisine</label>
+              <select class="vl-select" id="cuisine-filter">
+                <option value="all">All Cuisines</option>
+              </select>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="dietary-filter">Dietary</label>
+              <select class="vl-select" id="dietary-filter">
+                <option value="all">All Options</option>
+                <option value="Veg">Vegetarian</option>
+                <option value="Non-Veg">Non-Vegetarian</option>
+              </select>
+            </div>
+
+            <button type="button" class="vl-btn vl-btn-outline" id="food-reset-btn">Reset Filters</button>
+          </form>
         </div>
 
         <div class="tc-food-grid" id="food-grid"></div>
-        <p class="tc-empty" id="food-empty" hidden>No dishes found. Try another search.</p>
-      </div>
-    </section>
 
-    <section class="tc-featured tc-section">
-      <div class="tc-container tc-featured-grid">
-        <div class="tc-featured-image"></div>
-        <div class="tc-featured-content">
-          <p class="tc-eyebrow">A JOURNEY THROUGH FLAVORS</p>
-          <h2>Travel far.<br>Eat <em>well.</em></h2>
-          <p>Discover traditional recipes, famous local specialties, and food experiences that connect you with the heart of every destination.</p>
-          <a href="#food-explorer" class="tc-button">Discover Dishes ↗</a>
+        <div class="vl-empty" id="food-empty" hidden>
+          <h3>No dishes match those filters</h3>
+          <p>Try another country, cuisine, or dietary filter.</p>
+          <button type="button" class="vl-btn vl-btn-navy" id="food-empty-reset">Reset Filters</button>
         </div>
       </div>
     </section>
 
-    <section class="tc-tips tc-section">
-      <div class="tc-container">
-        <div class="tc-section-heading">
-          <p class="tc-eyebrow tc-dark-eyebrow">TRAVEL SMARTER</p>
-          <h2>Foodie's Travel <em>Tips.</em></h2>
+    <section class="vl-section vl-section-white">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Travel Smarter</p>
+            <h2>Foodie Travel <em>Tips</em></h2>
+          </div>
+          <a href="schedule.html" class="vl-btn vl-btn-gold">Add Dining to Schedule →</a>
         </div>
 
         <div class="tc-tips-grid">
-          <article class="tc-tip-card">
-            <span>01</span>
-            <h3>Try Local Food</h3>
-            <p>Explore traditional dishes to understand the culture of your destination.</p>
+          <article class="vl-card tc-tip-card">
+            <span class="tc-tip-num">01</span>
+            <h3>Try Signature Local Dishes</h3>
+            <p>Sample regional classics at breakfast or lunch markets to experience authentic culinary traditions.</p>
           </article>
-          <article class="tc-tip-card">
-            <span>02</span>
-            <h3>Explore Street Markets</h3>
-            <p>Visit popular local markets to discover authentic flavors and specialties.</p>
+          <article class="vl-card tc-tip-card">
+            <span class="tc-tip-num">02</span>
+            <h3>Explore Night Markets</h3>
+            <p>Visit curated evening food streets where local families dine for the freshest seasonal specialties.</p>
           </article>
-          <article class="tc-tip-card">
-            <span>03</span>
-            <h3>Check Ingredients</h3>
-            <p>Always check ingredients and dietary information before ordering food.</p>
+          <article class="vl-card tc-tip-card">
+            <span class="tc-tip-num">03</span>
+            <h3>Verify Dietary Notes</h3>
+            <p>Use the Vegetarian and Non-Vegetarian tags above and always confirm ingredients with your host.</p>
           </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="tc-footer">
-    <div class="tc-container">
-      <a href="index.html" class="tc-logo">voyage<span>luxe</span></a>
-      <p>Discover the world, one delicious journey at a time.</p>
-      <small>© <span id="tc-year"></span> Voyage Luxe. All rights reserved.</small>
-    </div>
-  </footer>
-
+  <footer id="vl-footer"></footer>
 </body>
 </html>
-<script src="js/home.js" defer></script>

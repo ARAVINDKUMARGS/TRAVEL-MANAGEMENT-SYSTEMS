@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build, edit, and save your day-wise travel itinerary connected to your Voyage Luxe trip and booking.">
+  <title>Day-wise Travel Schedule | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/schedule.js" defer></script>
+</head>
+<body data-page="schedule">
+  <a class="vl-skip-link" href="#schedule-main">Skip to travel schedule</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Your Journey, Day by Day</p>
+        <h1>Day-wise Travel <em>Schedule</em></h1>
+        <p>
+          Organize sightseeing, dining, stays, and transit into a clean timeline.
+          Add, edit, delete, save, restore, or reset your itinerary anytime.
+        </p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream" id="schedule-main">
+      <div class="vl-container">
+        <div class="sc-trip-bar">
+          <div>
+            <small style="color:var(--vl-gold-dark);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">Active Trip Association</small>
+            <h2 id="sc-trip-title" style="font-size:22px;margin:4px 0 2px;">Signature Heritage &amp; Luxury Escape</h2>
+            <p id="sc-trip-subtitle" style="font-size:13px;color:var(--vl-muted);margin:0;">Sample itinerary loaded — customize it for your trip.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="vl-btn vl-btn-sm vl-btn-gold" id="sc-save-btn">Save Itinerary</button>
+            <button type="button" class="vl-btn vl-btn-sm vl-btn-outline" id="sc-restore-btn">Restore Saved</button>
+            <button type="button" class="vl-btn vl-btn-sm vl-btn-outline" id="sc-reset-btn">Reset Sample</button>
+          </div>
+        </div>
+
+        <div class="sc-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="sc-day-tabs" id="dayTabs" role="tablist" aria-label="Trip days"></div>
+            <button type="button" class="vl-btn vl-btn-sm vl-btn-navy" id="sc-add-day-btn">+ Add Day</button>
+          </div>
+          <span id="activityCount" class="vl-badge vl-badge-navy">0 Activities</span>
+        </div>
+
+        <div class="sc-layout">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 id="dayTitle" style="font-size:26px;margin:0;">Day 1 Activities</h2>
+            </div>
+            <div class="sc-timeline" id="activityList"></div>
+          </div>
+
+          <aside class="vl-card sc-form-card">
+            <p class="vl-eyebrow" id="sc-form-eyebrow">Customize Itinerary</p>
+            <h2 id="sc-form-title" style="font-size:24px;margin-bottom:16px;">Add New Activity</h2>
+
+            <form id="activityForm" novalidate>
+              <input type="hidden" id="editingId" value="">
+              <input type="hidden" id="editingDay" value="">
+
+              <div class="vl-field">
+                <label class="vl-label" for="activityName">Activity Name *</label>
+                <input class="vl-input" type="text" id="activityName" placeholder="e.g. Sunrise Amber Fort Visit" required>
+              </div>
+
+              <div class="sc-form-row">
+                <div class="vl-field">
+                  <label class="vl-label" for="activityDay">Day *</label>
+                  <select class="vl-select" id="activityDay"></select>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="activityCategory">Category *</label>
+                  <select class="vl-select" id="activityCategory">
+                    <option value="Sightseeing">Sightseeing</option>
+                    <option value="Dining">Dining</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Stay">Stay</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Leisure">Leisure</option>
+                    <option value="Transit">Transit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="sc-form-row">
+                <div class="vl-field">
+                  <label class="vl-label" for="activityTime">Start Time *</label>
+                  <input class="vl-input" type="time" id="activityTime" value="09:30" required>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="activityDuration">Duration *</label>
+                  <input class="vl-input" type="text" id="activityDuration" placeholder="e.g. 2 hrs" value="2 hrs" required>
+                </div>
+              </div>
+
+              <div class="vl-field">
+                <label class="vl-label" for="activityLocation">Location *</label>
+                <input class="vl-input" type="text" id="activityLocation" placeholder="e.g. City Palace Courtyard" required>
+              </div>
+
+              <div class="vl-field">
+                <label class="vl-label" for="activityNotes">Notes *</label>
+                <textarea class="vl-textarea" id="activityNotes" placeholder="Meeting point, tickets, dress code, or chef recommendation..." required></textarea>
+              </div>
+
+              <p class="vl-error" id="sc-form-error"></p>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="vl-btn vl-btn-gold" id="sc-submit-btn" style="flex:1;">+ Add Activity</button>
+                <button type="button" class="vl-btn vl-btn-outline" id="sc-cancel-edit-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

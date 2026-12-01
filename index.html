@@ -1,220 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Planner | Contact</title>
-
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Voyage Luxe — Curated luxury destinations, handpicked hotels, trip booking, budget calculator, day-wise itineraries, and Travel Chef culinary guides.">
+  <title>Voyage Luxe | Luxury Travel &amp; Hotel Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
-<body>
+<body data-page="home">
+  <a class="vl-skip-link" href="#main-content">Skip to main content</a>
+  <header id="vl-header"></header>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <a href="#" class="logo">
-        <span class="plane">✈</span>
-        <span>Travel Planner
-            <small>Explore • Plan • Discover</small>
-        </span>
-    </a>
-
-    <div class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Destinations</a>
-        <a href="#">Packages</a>
-        <a href="#contact" class="active">Contact</a>
-    </div>
-
-    <a href="#contact-form" class="nav-button">✈ Plan Your Trip</a>
-</nav>
-
-<!-- HERO SECTION -->
-<header class="hero">
-    <div class="hero-content">
-        <h1>Let's Plan<br>
-            Your Next <span>Adventure</span>
-        </h1>
-        <p>Have questions or feedback? We'd love to hear from you!</p>
-        <div class="hero-line">━━━━━━ ✈</div>
-    </div>
-</header>
-
-<!-- CONTACT INFORMATION -->
-<section class="contact-section" id="contact">
-
-    <div class="section-heading">
-        <h2>Get In Touch</h2>
-        <p>Reach out to us through any of the following:</p>
-    </div>
-
-    <div class="contact-cards">
-
-        <div class="contact-card">
-            <div class="icon">✉</div>
-            <h3>Email Us</h3>
-            <p>hello@travelplanner.com</p>
-        </div>
-
-        <div class="contact-card">
-            <div class="icon">☎</div>
-            <h3>Call Us</h3>
-            <p>+91 98765 43210</p>
-        </div>
-
-        <div class="contact-card">
-            <div class="icon">📍</div>
-            <h3>Our Office</h3>
-            <p>123 Travel Street,<br>New Delhi, India</p>
-        </div>
-
-        <div class="contact-card">
-            <div class="icon">◷</div>
-            <h3>Working Hours</h3>
-            <p>Mon – Sat: 9AM – 9PM</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- CONTACT FORM -->
-<section class="contact-form-section" id="contact-form">
-
-    <div class="travel-image">
-        <div class="image-text">
-            <h2>Travel<br>More</h2>
-            <p>Explore the world with us.</p>
-        </div>
-    </div>
-
-    <div class="form-content">
-        <h2>Send Us a Message</h2>
-        <p>We'll get back to you as soon as possible.</p>
-
-        <form id="contactForm">
-
-            <div class="input-row">
-                <input type="text" id="name"
-                    placeholder="Full Name" required>
-
-                <input type="email" id="email"
-                    placeholder="Email Address" required>
-            </div>
-
-            <select id="subject" required>
-                <option value="">Select Subject</option>
-                <option>Travel Packages</option>
-                <option>Booking Assistance</option>
-                <option>Destination Information</option>
-                <option>Other</option>
-            </select>
-
-            <textarea id="message"
-                placeholder="Your Message..."
-                rows="5" required></textarea>
-
-            <button type="submit" class="gold-button">
-                ➤ Send Message
-            </button>
-
-            <p id="contactStatus" class="status"></p>
-
-        </form>
-    </div>
-</section>
-
-<!-- FEEDBACK SECTION -->
-<section class="feedback-section">
-
-    <div class="feedback-heading">
-        <h2>Your Feedback Matters</h2>
-        <p>Help us improve and share your experience with us.</p>
-    </div>
-
-    <div class="feedback-container">
-
-        <div class="rating-area">
-            <div class="stars" id="ratingStars">
-                <span data-rating="1">★</span>
-                <span data-rating="2">★</span>
-                <span data-rating="3">★</span>
-                <span data-rating="4">★</span>
-                <span data-rating="5">★</span>
-            </div>
-
-            <p id="ratingText">Rate Your Experience</p>
-        </div>
-
-        <form id="feedbackForm" class="feedback-form">
-
-            <textarea id="feedbackMessage"
-                placeholder="Your Feedback..."
-                rows="3" required></textarea>
-
-            <div class="feedback-row">
-                <input type="text" id="feedbackName"
-                    placeholder="Your Name" required>
-
-                <button type="submit" class="gold-button">
-                    ☆ Submit Feedback
-                </button>
-            </div>
-
-            <p id="feedbackStatus" class="status"></p>
-
-        </form>
-
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-    <div class="footer-grid">
-
-        <div class="footer-brand">
-            <div class="logo">
-                <span class="plane">✈</span>
-                <span>Travel Planner
-                    <small>Explore • Plan • Discover</small>
-                </span>
-            </div>
-        </div>
-
+  <main id="main-content">
+    <!-- A. HERO SECTION -->
+    <section class="hm-hero">
+      <div class="hm-hero-bg" aria-hidden="true"></div>
+      <div class="vl-container hm-hero-inner">
         <div>
-            <h3>Quick Links</h3>
-            <a href="#">Home</a>
-            <a href="#">Destinations</a>
-            <a href="#">Packages</a>
-            <a href="#contact">Contact</a>
+          <p class="vl-eyebrow">Curated Luxury Journeys</p>
+          <h1>Travel Far.<br>Stay <em>Extraordinary.</em></h1>
+          <p class="hm-hero-copy">
+            Discover iconic destinations, handpicked luxury stays, intelligent trip budgeting,
+            day-wise itineraries, and local culinary highlights — unified in one seamless travel platform.
+          </p>
+
+          <form class="hm-hero-search" id="hero-search-form" role="search">
+            <label for="hero-search-input" class="vl-skip-link">Search destinations</label>
+            <input type="search" id="hero-search-input" placeholder="Search destinations (e.g. Kyoto, Jaipur, Amalfi Coast, Goa)...">
+            <button type="submit" class="vl-btn vl-btn-gold">Search Destinations</button>
+          </form>
+
+          <div class="hm-hero-actions">
+            <a href="destinations.html" class="vl-btn vl-btn-gold">Explore Destinations ↗</a>
+            <a href="hotels.html" class="vl-btn vl-btn-outline-light">Explore Hotels</a>
+            <a href="trip-planner.html" class="vl-btn vl-btn-outline-light">Book Your Trip</a>
+          </div>
         </div>
 
-        <div>
-            <h3>Contact Info</h3>
-            <p>✉ hello@travelplanner.com</p>
-            <p>☎ +91 98765 43210</p>
-            <p>📍 New Delhi, India</p>
-        </div>
-
-        <div>
-            <h3>Follow Us</h3>
-            <div class="social-links">
-                <a href="#">f</a>
-                <a href="#">◎</a>
-                <a href="#">▶</a>
-                <a href="#">in</a>
+        <aside class="hm-hero-card" aria-label="Journey Highlights">
+          <p class="vl-eyebrow">All-in-One Travel Suite</p>
+          <h3>From Discovery to Check-In</h3>
+          <p style="font-size:13px;color:var(--vl-muted-light);margin:8px 0 0;">
+            Select a destination, choose your hotel room, auto-sync your budget, customize a day-by-day schedule, and track every booking in one place.
+          </p>
+          <div class="hm-hero-stats">
+            <div class="hm-stat">
+              <strong>12+</strong>
+              <span>Curated Destinations</span>
             </div>
+            <div class="hm-stat">
+              <strong>14</strong>
+              <span>Signature Demo Hotels</span>
+            </div>
+            <div class="hm-stat">
+              <strong>20</strong>
+              <span>Travel Chef Dishes</span>
+            </div>
+            <div class="hm-stat">
+              <strong>100%</strong>
+              <span>Connected Modules</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- B. DESTINATION HIGHLIGHTS -->
+    <section class="vl-section vl-section-cream" id="destinations">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Destination Highlights</p>
+            <h2>Places Worth <em>Traveling For</em></h2>
+            <p class="vl-section-subtitle">
+              Handpicked global and domestic escapes. Select any destination to inspect highlights, hotels, and trip costs.
+            </p>
+          </div>
+          <a href="destinations.html" class="vl-btn vl-btn-navy">View All Destinations →</a>
         </div>
 
+        <div class="hm-dest-grid" id="home-destination-grid"></div>
+      </div>
+    </section>
+
+    <!-- C. FEATURED HOTELS -->
+    <section class="vl-section vl-section-white" id="featured-hotels">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Handpicked Stays</p>
+            <h2>Featured <em>Luxury Hotels</em></h2>
+            <p class="vl-section-subtitle">
+              Demo properties with curated rooms ready to connect directly with your Trip Planner and Budget Calculator.
+            </p>
+          </div>
+          <a href="hotels.html" class="vl-btn vl-btn-outline">Browse All Hotels →</a>
+        </div>
+
+        <div class="hm-hotel-preview-grid" id="home-hotel-grid"></div>
+      </div>
+    </section>
+
+    <!-- D. WHY CHOOSE US -->
+    <section class="vl-section vl-section-navy" id="why-voyage-luxe">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Why Choose Voyage Luxe</p>
+            <h2>Thoughtful Planning, <em>Effortless Travel</em></h2>
+            <p class="vl-section-subtitle">
+              Every module shares your selected destination, stay, dates, and guests so nothing needs to be entered twice.
+            </p>
+          </div>
+        </div>
+
+        <div class="hm-benefits-grid">
+          <article class="hm-benefit-card">
+            <div class="hm-benefit-icon" aria-hidden="true">✈</div>
+            <h3>Seamless Booking</h3>
+            <p>Pick a hotel room and transfer dates, rates, and destination straight into the Trip Planner.</p>
+          </article>
+          <article class="hm-benefit-card">
+            <div class="hm-benefit-icon" aria-hidden="true">₹</div>
+            <h3>Smart Budget Planning</h3>
+            <p>Instant totals, per-person breakdowns, and category shares synced with your hotel nights.</p>
+          </article>
+          <article class="hm-benefit-card">
+            <div class="hm-benefit-icon" aria-hidden="true">◷</div>
+            <h3>Personalized Itineraries</h3>
+            <p>Build, edit, and persist day-wise schedules linked directly to your active trip.</p>
+          </article>
+          <article class="hm-benefit-card">
+            <div class="hm-benefit-icon" aria-hidden="true">⌂</div>
+            <h3>Curated Hotel Choices</h3>
+            <p>Compare luxury palaces, coastal resorts, and budget stays with clear room options.</p>
+          </article>
+          <article class="hm-benefit-card">
+            <div class="hm-benefit-icon" aria-hidden="true">♨</div>
+            <h3>Culinary Discovery</h3>
+            <p>Explore signature local dishes and dietary tags via Travel Chef before you arrive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. POPULAR EXPERIENCES -->
+    <section class="vl-section vl-section-cream" id="experiences">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Curated Travel Styles</p>
+            <h2>Popular <em>Experiences</em></h2>
+            <p class="vl-section-subtitle">
+              Filter your journey by the pace and scenery that inspires you most.
+            </p>
+          </div>
+        </div>
+
+        <div class="hm-exp-grid">
+          <a href="destinations.html?category=Beach" class="hm-exp-card">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=700&q=80" alt="Turquoise tropical beach cove" loading="lazy">
+            <div class="hm-exp-content">
+              <span class="hm-exp-num">01 / COASTAL</span>
+              <h3>Beaches</h3>
+              <p>Sunlit coves, coastal villas, and turquoise lagoons.</p>
+              <span class="hm-exp-link">Explore Beaches →</span>
+            </div>
+          </a>
+
+          <a href="destinations.html?category=Mountains" class="hm-exp-card">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="Alpine mountain peaks" loading="lazy">
+            <div class="hm-exp-content">
+              <span class="hm-exp-num">02 / ALPINE</span>
+              <h3>Mountains</h3>
+              <p>Crisp peaks, pine chalets, and panoramic ridge trails.</p>
+              <span class="hm-exp-link">Explore Mountains →</span>
+            </div>
+          </a>
+
+          <a href="destinations.html?category=Adventure" class="hm-exp-card">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Glacier peaks and adventure trails" loading="lazy">
+            <div class="hm-exp-content">
+              <span class="hm-exp-num">03 / EXPEDITION</span>
+              <h3>Adventure</h3>
+              <p>Waterfall hikes, island crossings, and wild valleys.</p>
+              <span class="hm-exp-link">Explore Adventure →</span>
+            </div>
+          </a>
+
+          <a href="destinations.html?category=Heritage" class="hm-exp-card">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80" alt="Historic cultural temple street" loading="lazy">
+            <div class="hm-exp-content">
+              <span class="hm-exp-num">04 / HERITAGE</span>
+              <h3>Cultural Trips</h3>
+              <p>Timeless palaces, sacred shrines, and living traditions.</p>
+              <span class="hm-exp-link">Explore Culture →</span>
+            </div>
+          </a>
+
+          <a href="travel-chef.html" class="hm-exp-card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="Curated international cuisine" loading="lazy">
+            <div class="hm-exp-content">
+              <span class="hm-exp-num">05 / CULINARY</span>
+              <h3>Food Experiences</h3>
+              <p>Iconic local dishes curated by our Travel Chef guide.</p>
+              <span class="hm-exp-link">Open Travel Chef →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. TESTIMONIALS -->
+    <section class="vl-section vl-section-white" id="reviews">
+      <div class="vl-container">
+        <div class="vl-section-header">
+          <div>
+            <p class="vl-eyebrow">Traveler Stories</p>
+            <h2>Guest <em>Reflections</em></h2>
+            <p class="vl-section-subtitle">
+              Sample traveler impressions showcasing the integrated Voyage Luxe planning experience.
+            </p>
+          </div>
+          <a href="contact.html#feedback" class="vl-btn vl-btn-outline">Leave Feedback</a>
+        </div>
+
+        <div class="hm-testimonials-grid" id="home-testimonials"></div>
+      </div>
+    </section>
+
+    <!-- G. NEWSLETTER / TRAVEL INSPIRATION -->
+    <section class="vl-section vl-section-cream">
+      <div class="vl-container">
+        <div class="hm-newsletter-box">
+          <div>
+            <p class="vl-eyebrow">Travel Dispatch</p>
+            <h2>Inspire Your Next <em>Departure</em></h2>
+            <p>
+              Save your email locally in this demo to receive curated seasonal guides, or jump straight into building your trip.
+            </p>
+          </div>
+          <form class="hm-newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="vl-skip-link">Email address</label>
+            <input type="email" id="newsletter-email" placeholder="you@example.com" required>
+            <button type="submit" class="vl-btn vl-btn-gold">Subscribe</button>
+            <p class="hm-newsletter-status" id="newsletter-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Quick-View Modal -->
+  <div class="vl-modal" id="home-dest-modal" role="dialog" aria-modal="true" aria-labelledby="home-modal-title">
+    <div class="vl-modal-panel">
+      <button type="button" class="vl-modal-close" id="home-modal-close" aria-label="Close destination details">&times;</button>
+      <div class="hm-dialog-hero" id="home-modal-image"></div>
+      <div class="hm-dialog-body">
+        <p class="vl-eyebrow" id="home-modal-category"></p>
+        <h2 id="home-modal-title"></h2>
+        <p id="home-modal-desc" style="color:var(--vl-charcoal);"></p>
+        <div class="hm-dialog-meta" id="home-modal-meta"></div>
+        <h3 style="font-size:18px;margin-bottom:6px;">Popular Attractions</h3>
+        <div class="hm-dialog-attractions" id="home-modal-attractions"></div>
+        <div class="hm-dialog-actions" id="home-modal-actions"></div>
+      </div>
     </div>
+  </div>
 
-    <div class="copyright">
-        © 2026 Travel Planner. All rights reserved.
-        | Travel More, Live More ✈
-    </div>
-
-</footer>
-
-<script src="contact.js"></script>
+  <footer id="vl-footer"></footer>
 </body>
 </html>

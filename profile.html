@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Voyage Luxe traveler profile, contact details, and local demo session.">
+  <title>User Profile | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body data-page="profile">
+  <a class="vl-skip-link" href="#profile-main">Skip to profile</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero" style="padding:48px 0 42px;">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Traveler Account</p>
+        <h1>Your <em>Profile</em></h1>
+        <p>View and update your traveler preferences stored locally on this device.</p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream" id="profile-main">
+      <div class="vl-container">
+        <!-- Guard when signed out -->
+        <div class="vl-empty" id="profile-auth-guard" hidden>
+          <h3>Sign in required to view profile</h3>
+          <p>To protect user privacy on shared devices, profile details are only shown when signed in.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+            <a href="login.html" class="vl-btn vl-btn-gold">Sign In</a>
+            <a href="register.html" class="vl-btn vl-btn-outline">Create Account</a>
+          </div>
+        </div>
+
+        <div class="ac-profile-grid" id="profile-content" hidden>
+          <aside class="vl-card-navy ac-card">
+            <div class="ac-avatar" id="pf-avatar">V</div>
+            <h2 id="pf-display-name" style="font-size:26px;color:var(--vl-white);margin:0 0 4px;"></h2>
+            <p id="pf-display-email" style="font-size:13px;color:var(--vl-gold);margin:0 0 12px;"></p>
+            <p style="font-size:12px;color:var(--vl-muted-light);margin:0;">
+              Demo account stored locally in browser <code>localStorage</code>. Data stays on this browser only.
+            </p>
+
+            <div class="ac-stat-list" id="pf-stats"></div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
+              <a href="bookings.html" class="vl-btn vl-btn-gold">View My Bookings →</a>
+              <button type="button" class="vl-btn vl-btn-outline-light" id="pf-logout-btn">Sign Out</button>
+              <button type="button" class="vl-btn vl-btn-danger" id="pf-reset-demo-btn" style="color:#ff9f96;border-color:rgba(255,159,150,0.4);">Reset All Demo Data</button>
+            </div>
+          </aside>
+
+          <div class="vl-card ac-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+              <div>
+                <p class="vl-eyebrow" style="margin-bottom:4px;">Profile Details</p>
+                <h2 style="font-size:26px;margin:0;">Personal Information</h2>
+              </div>
+              <button type="button" class="vl-btn vl-btn-sm vl-btn-navy" id="pf-edit-btn">Edit Profile</button>
+            </div>
+
+            <!-- Read-only view -->
+            <div id="pf-view-mode">
+              <div style="display:grid;gap:14px;">
+                <div><small class="vl-label">Full Name</small><p id="pf-view-name" style="margin:4px 0 0;font-weight:500;"></p></div>
+                <div><small class="vl-label">Email Address</small><p id="pf-view-email" style="margin:4px 0 0;font-weight:500;"></p></div>
+                <div><small class="vl-label">Phone Number</small><p id="pf-view-phone" style="margin:4px 0 0;font-weight:500;"></p></div>
+                <div><small class="vl-label">Home City</small><p id="pf-view-city" style="margin:4px 0 0;font-weight:500;"></p></div>
+                <div><small class="vl-label">Preferred Travel Style</small><p id="pf-view-style" style="margin:4px 0 0;font-weight:500;"></p></div>
+              </div>
+            </div>
+
+            <!-- Edit form -->
+            <form id="pf-edit-form" hidden novalidate>
+              <div class="vl-field">
+                <label class="vl-label" for="pfName">Full Name *</label>
+                <input class="vl-input" type="text" id="pfName" required>
+                <p class="vl-error" id="pfNameError"></p>
+              </div>
+              <div class="vl-field">
+                <label class="vl-label" for="pfEmail">Email Address *</label>
+                <input class="vl-input" type="email" id="pfEmail" required>
+                <p class="vl-error" id="pfEmailError"></p>
+              </div>
+              <div class="vl-field">
+                <label class="vl-label" for="pfPhone">Phone Number</label>
+                <input class="vl-input" type="tel" id="pfPhone" placeholder="+91 98765 43210">
+                <p class="vl-error" id="pfPhoneError"></p>
+              </div>
+              <div class="vl-field">
+                <label class="vl-label" for="pfCity">Home City</label>
+                <input class="vl-input" type="text" id="pfCity" placeholder="e.g. Bengaluru, India">
+              </div>
+              <div class="vl-field">
+                <label class="vl-label" for="pfStyle">Preferred Travel Style</label>
+                <select class="vl-select" id="pfStyle">
+                  <option value="Luxury">Luxury</option>
+                  <option value="Beach">Beach</option>
+                  <option value="Mountains">Mountains</option>
+                  <option value="Heritage">Heritage</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Culinary">Culinary</option>
+                </select>
+              </div>
+              <div class="vl-notice vl-notice-error" id="pfFormError" hidden style="margin-bottom:14px;"></div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button type="submit" class="vl-btn vl-btn-gold">Save Changes</button>
+                <button type="button" class="vl-btn vl-btn-outline" id="pf-cancel-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

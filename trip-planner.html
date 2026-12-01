@@ -1,116 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOYAGELUXE | Trip Planner</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<!-- All three files (html, css, js) sit in the SAME folder -->
-<link rel="stylesheet" href="trip-planner.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your trip booking on Voyage Luxe. Connects your chosen destination, hotel, and room into a live summary and persistent booking history.">
+  <title>Trip Planner &amp; Booking | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/trip-planner.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/trip-planner.js" defer></script>
 </head>
-<body class="tp-page">
+<body data-page="trip-planner">
+  <a class="vl-skip-link" href="#booking-form-section">Skip to booking form</a>
+  <header id="vl-header"></header>
 
-<a class="tp-skip-link" href="#booking">Skip to booking form</a>
-
-<header class="tp-header">
-  <div class="tp-container tp-header-inner">
-    <a class="tp-logo" href="index.html">VOYAGELUXE.</a>
-    <nav class="tp-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="trip-planner.html" class="active" aria-current="page">Trip Planner</a>
-      <a href="hotels.html">Hotels</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="tp-container tp-intro">
-    <p class="tp-eyebrow"><span class="tp-eyebrow-line"></span>Plan &amp; Book</p>
-    <h1>Book Your Trip</h1>
-    <p class="tp-lead">Tell us who is travelling and when. We will confirm your booking instantly.</p>
-  </section>
-
-  <section class="tp-container tp-booking" id="booking">
-    <div class="tp-card">
-
-      <!-- Filled by JS when a hotel was chosen on the Hotels page -->
-      <div class="tp-hotel" id="selectedHotel" hidden>
-        <span class="tp-hotel-label">Your selected stay</span>
-        <strong id="hotelName"></strong>
-        <span id="hotelDetails"></span>
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Plan &amp; Reserve</p>
+        <h1>Trip Planner &amp; <em>Booking</em></h1>
+        <p>
+          Confirm your destination, hotel, room, dates, and guest count.
+          Review your live cost breakdown before saving your demo reservation.
+        </p>
       </div>
+    </section>
 
-      <form id="bookingForm" novalidate>
-
-        <div class="tp-field">
-          <label for="guestName">Guest Name</label>
-          <input class="tp-input" type="text" id="guestName" name="guestName"
-                 placeholder="Enter your full name" autocomplete="name"
-                 aria-describedby="guestNameError" required>
-          <p class="tp-error" id="guestNameError"></p>
+    <section class="vl-section vl-section-cream" id="booking-form-section">
+      <div class="vl-container">
+        <div class="vl-notice" style="margin-bottom:24px;">
+          <strong>Demo Booking Mode:</strong> Submitting creates a local demonstration reservation stored in your browser. No real payment or external hotel reservation is processed.
         </div>
 
-        <div class="tp-row">
-          <div class="tp-field">
-            <label for="checkin">Check-in Date</label>
-            <input class="tp-input" type="date" id="checkin" name="checkin"
-                   aria-describedby="checkinError" required>
-            <p class="tp-error" id="checkinError"></p>
+        <div class="tp-layout">
+          <div class="vl-card tp-form-card">
+            <div class="tp-hotel-banner" id="tp-hotel-banner" hidden>
+              <div>
+                <small style="color:var(--vl-gold-dark);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">Synced Hotel Selection</small>
+                <strong id="tp-banner-hotel"></strong>
+                <span id="tp-banner-details"></span>
+              </div>
+              <a href="hotels.html" class="vl-btn vl-btn-sm vl-btn-outline">Change Hotel</a>
+            </div>
+
+            <form id="bookingForm" novalidate>
+              <h2 style="font-size:26px;margin-bottom:18px;">Guest &amp; Trip Details</h2>
+
+              <div class="tp-grid-2">
+                <div class="vl-field">
+                  <label class="vl-label" for="guestName">Full Name *</label>
+                  <input class="vl-input" type="text" id="guestName" placeholder="e.g. Aarav Sharma" autocomplete="name" aria-describedby="guestNameError" required>
+                  <p class="vl-error" id="guestNameError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="guestEmail">Email Address *</label>
+                  <input class="vl-input" type="email" id="guestEmail" placeholder="you@example.com" autocomplete="email" aria-describedby="guestEmailError" required>
+                  <p class="vl-error" id="guestEmailError"></p>
+                </div>
+              </div>
+
+              <div class="tp-grid-2">
+                <div class="vl-field">
+                  <label class="vl-label" for="guestPhone">Phone Number *</label>
+                  <input class="vl-input" type="tel" id="guestPhone" placeholder="+91 98765 43210" autocomplete="tel" aria-describedby="guestPhoneError" required>
+                  <p class="vl-error" id="guestPhoneError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="tpDestination">Destination *</label>
+                  <select class="vl-select" id="tpDestination" aria-describedby="tpDestinationError" required>
+                    <option value="">Select destination</option>
+                  </select>
+                  <p class="vl-error" id="tpDestinationError"></p>
+                </div>
+              </div>
+
+              <div class="tp-grid-2">
+                <div class="vl-field">
+                  <label class="vl-label" for="tpHotel">Selected Hotel *</label>
+                  <select class="vl-select" id="tpHotel" aria-describedby="tpHotelError" required>
+                    <option value="">Select a hotel</option>
+                  </select>
+                  <p class="vl-error" id="tpHotelError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="tpRoom">Selected Room *</label>
+                  <select class="vl-select" id="tpRoom" aria-describedby="tpRoomError" required>
+                    <option value="">Select a room</option>
+                  </select>
+                  <p class="vl-error" id="tpRoomError"></p>
+                </div>
+              </div>
+
+              <div class="tp-grid-2">
+                <div class="vl-field">
+                  <label class="vl-label" for="checkin">Check-in Date *</label>
+                  <input class="vl-input" type="date" id="checkin" aria-describedby="checkinError" required>
+                  <p class="vl-error" id="checkinError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="checkout">Check-out Date *</label>
+                  <input class="vl-input" type="date" id="checkout" aria-describedby="checkoutError" required>
+                  <p class="vl-error" id="checkoutError"></p>
+                </div>
+              </div>
+
+              <div class="tp-grid-3">
+                <div class="vl-field">
+                  <label class="vl-label" for="adults">Adults *</label>
+                  <input class="vl-input" type="number" id="adults" min="1" max="12" value="2" aria-describedby="adultsError" required>
+                  <p class="vl-error" id="adultsError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="children">Children</label>
+                  <input class="vl-input" type="number" id="children" min="0" max="10" value="0" aria-describedby="childrenError">
+                  <p class="vl-error" id="childrenError"></p>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="roomsCount">Rooms *</label>
+                  <input class="vl-input" type="number" id="roomsCount" min="1" max="6" value="1" aria-describedby="roomsCountError" required>
+                  <p class="vl-error" id="roomsCountError"></p>
+                </div>
+              </div>
+
+              <div class="vl-field">
+                <label class="vl-label" for="specialRequests">Special Requests (Optional)</label>
+                <textarea class="vl-textarea" id="specialRequests" placeholder="Airport pickup, high floor, dietary preferences, anniversary setup..."></textarea>
+              </div>
+
+              <button type="submit" class="vl-btn vl-btn-gold" style="width:100%;min-height:50px;">
+                Confirm Demo Booking →
+              </button>
+            </form>
+
+            <div class="tp-confirm" id="confirmation" role="status" tabindex="-1" hidden>
+              <div class="tp-confirm-tick" aria-hidden="true">&#10003;</div>
+              <h2>Demo Booking Confirmed!</h2>
+              <p id="confirmMessage" style="color:var(--vl-muted);max-width:520px;margin:0 auto;"></p>
+              <dl class="tp-confirm-dl" id="confirmDetails"></dl>
+              <div class="tp-confirm-actions">
+                <a href="bookings.html" class="vl-btn vl-btn-navy">View My Bookings</a>
+                <a href="budget.html" class="vl-btn vl-btn-gold">Open Budget Calculator</a>
+                <a href="schedule.html" class="vl-btn vl-btn-outline">Plan Day-wise Schedule</a>
+                <a id="confirm-chef-link" href="travel-chef.html" class="vl-btn vl-btn-outline">Explore Local Food</a>
+                <button type="button" class="vl-btn vl-btn-outline" id="newBooking">Book Another Trip</button>
+              </div>
+            </div>
           </div>
 
-          <div class="tp-field">
-            <label for="checkout">Check-out Date</label>
-            <input class="tp-input" type="date" id="checkout" name="checkout"
-                   aria-describedby="checkoutError" required>
-            <p class="tp-error" id="checkoutError"></p>
-          </div>
-        </div>
+          <aside class="vl-card-navy tp-summary-card" aria-label="Live booking summary">
+            <p class="vl-eyebrow">Live Trip Summary</p>
+            <h2 style="font-size:26px;color:var(--vl-white);margin-bottom:6px;">Price &amp; Stay Overview</h2>
+            <p style="font-size:13px;color:var(--vl-muted-light);margin:0;">
+              Updates automatically as you adjust dates, rooms, or travellers.
+            </p>
 
-        <div class="tp-field">
-          <label for="guests">Number of Guests</label>
-          <select class="tp-input" id="guests" name="guests"
-                  aria-describedby="guestsError" required>
-            <option value="">Select number of guests</option>
-            <option value="1">1 Guest</option>
-            <option value="2">2 Guests</option>
-            <option value="3">3 Guests</option>
-            <option value="4">4 Guests</option>
-            <option value="5">5 Guests</option>
-            <option value="6">6 Guests</option>
-            <option value="7">7 Guests</option>
-            <option value="8">8 Guests</option>
-            <option value="9">9 Guests</option>
-            <option value="10">10 Guests</option>
-          </select>
-          <p class="tp-error" id="guestsError"></p>
-        </div>
+            <div class="tp-summary-list" id="tp-live-summary"></div>
 
-        <div class="tp-actions">
-          <button type="submit" class="tp-button">Book Trip <span>&rarr;</span></button>
-        </div>
-      </form>
+            <div class="tp-summary-total">
+              <span>Estimated Total</span>
+              <strong id="tp-live-total">₹0</strong>
+            </div>
 
-      <!-- Shown after a successful booking -->
-      <div class="tp-confirm" id="confirmation" role="status" tabindex="-1" hidden>
-        <div class="tp-tick" aria-hidden="true">&#10003;</div>
-        <h2>Booking Confirmed</h2>
-        <p id="confirmMessage"></p>
-        <dl class="tp-summary" id="confirmDetails"></dl>
-        <button type="button" class="tp-button tp-button-outline" id="newBooking">Book Another Trip</button>
+            <p style="font-size:11.5px;color:var(--vl-muted-light);margin:14px 0 0;">
+              Includes estimated 12% taxes &amp; concierge transfer allowance for demo planning.
+            </p>
+          </aside>
+        </div>
       </div>
+    </section>
+  </main>
 
-    </div>
-  </section>
-</main>
-
-<footer class="tp-footer">
-  <p class="tp-logo">VOYAGELUXE.</p>
-  <p>&copy; 2026 VOYAGELUXE. | The Traveller Planner Website</p>
-</footer>
-
-<script src="trip-planner.js"></script>
+  <footer id="vl-footer"></footer>
 </body>
 </html>

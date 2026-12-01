@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your Voyage Luxe booking history, inspect reservation details, and manage demo booking cancellations.">
+  <title>My Bookings | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/bookings.js" defer></script>
+</head>
+<body data-page="bookings">
+  <a class="vl-skip-link" href="#bookings-main">Skip to bookings</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Reservations &amp; History</p>
+        <h1>My <em>Bookings</em></h1>
+        <p>
+          Review upcoming, completed, and cancelled reservations saved from the Trip Planner.
+          Cancel eligible upcoming demo bookings with full record preservation.
+        </p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream" id="bookings-main">
+      <div class="vl-container">
+        <div class="vl-notice" style="margin-bottom:24px;">
+          <strong>Demo Booking &amp; Cancellation Notice:</strong> Bookings and cancellations are simulated locally in your browser via <code>localStorage</code> and are not connected to live hotel reservation APIs.
+        </div>
+
+        <div class="bk-toolbar">
+          <div class="bk-tabs" id="bk-tabs" role="tablist" aria-label="Filter bookings by status">
+            <button type="button" class="bk-tab is-active" data-status="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="bk-tab" data-status="Upcoming" role="tab" aria-selected="false">Upcoming</button>
+            <button type="button" class="bk-tab" data-status="Completed" role="tab" aria-selected="false">Completed</button>
+            <button type="button" class="bk-tab" data-status="Cancelled" role="tab" aria-selected="false">Cancelled</button>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label for="bk-search" class="vl-skip-link">Search bookings</label>
+            <input class="vl-input" type="search" id="bk-search" placeholder="Search reference, hotel, or destination..." style="min-width:260px;">
+            <a href="trip-planner.html" class="vl-btn vl-btn-gold">+ New Booking</a>
+          </div>
+        </div>
+
+        <div class="bk-list" id="bk-list"></div>
+
+        <div class="vl-empty" id="bk-empty" hidden>
+          <h3>No bookings found</h3>
+          <p>Book a hotel stay through the Trip Planner or adjust your status filter.</p>
+          <a href="trip-planner.html" class="vl-btn vl-btn-navy">Plan &amp; Book a Trip</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Details Modal -->
+  <div class="vl-modal" id="bk-detail-modal" role="dialog" aria-modal="true" aria-labelledby="bk-modal-title">
+    <div class="vl-modal-panel" style="padding:30px;">
+      <button type="button" class="vl-modal-close" id="bk-modal-close" aria-label="Close booking details">&times;</button>
+      <p class="vl-eyebrow">Booking Record</p>
+      <h2 id="bk-modal-title" style="margin-bottom:16px;"></h2>
+      <div id="bk-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="vl-modal" id="bk-cancel-modal" role="dialog" aria-modal="true" aria-labelledby="bk-cancel-title">
+    <div class="vl-modal-panel" style="max-width:500px;padding:30px;">
+      <button type="button" class="vl-modal-close" id="bk-cancel-close" aria-label="Close cancel confirmation">&times;</button>
+      <p class="vl-eyebrow" style="color:var(--vl-danger);">Demo Cancellation</p>
+      <h2 id="bk-cancel-title" style="margin-bottom:10px;">Cancel This Booking?</h2>
+      <p id="bk-cancel-text" style="color:var(--vl-charcoal);font-size:14px;"></p>
+      <div class="vl-notice" style="margin:14px 0 22px;">
+        Your booking record will remain visible in Booking History with status <strong>Cancelled</strong>. This is a frontend demo workflow.
+      </div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="vl-btn vl-btn-outline" id="bk-cancel-abort">Keep Booking</button>
+        <button type="button" class="vl-btn vl-btn-danger" id="bk-cancel-confirm">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

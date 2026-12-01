@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore curated travel destinations with search, category filters, sorting, attractions, and direct links to hotels and trip booking.">
+  <title>Destination Explorer | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+</head>
+<body data-page="destinations">
+  <a class="vl-skip-link" href="#main-content">Skip to destinations</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Destination Explorer</p>
+        <h1>Discover Your Next <em>Destination</em></h1>
+        <p>
+          Search by city, country, attraction, or travel style. Select a destination to view highlights,
+          estimate your trip budget, and browse matching hotels.
+        </p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream">
+      <div class="vl-container">
+        <div class="vl-section-header" style="margin-bottom:22px;">
+          <div>
+            <p class="vl-eyebrow">Curated Catalog</p>
+            <h2>Explore All <em>Destinations</em></h2>
+          </div>
+          <p style="font-size:13px;color:var(--vl-muted);margin:0;">
+            Showing <strong id="dest-count">0</strong> destinations
+          </p>
+        </div>
+
+        <div class="hm-explorer-bar">
+          <div class="hm-filter-chips" id="dest-category-chips" role="group" aria-label="Filter by travel category">
+            <button type="button" class="hm-chip is-active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="hm-chip" data-category="Beach" aria-pressed="false">Beach</button>
+            <button type="button" class="hm-chip" data-category="Mountains" aria-pressed="false">Mountains</button>
+            <button type="button" class="hm-chip" data-category="Heritage" aria-pressed="false">Heritage</button>
+            <button type="button" class="hm-chip" data-category="Cultural" aria-pressed="false">Cultural</button>
+            <button type="button" class="hm-chip" data-category="Adventure" aria-pressed="false">Adventure</button>
+            <button type="button" class="hm-chip" data-category="City" aria-pressed="false">City</button>
+          </div>
+
+          <form class="hm-explorer-controls" id="dest-filter-form">
+            <div>
+              <label for="dest-search" class="vl-skip-link">Search destinations</label>
+              <input class="vl-input" type="search" id="dest-search" placeholder="Search name, country, attraction, or keyword (press /)">
+            </div>
+
+            <div>
+              <label for="dest-country" class="vl-skip-link">Filter by country</label>
+              <select class="vl-select" id="dest-country">
+                <option value="All">All Countries</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dest-sort" class="vl-skip-link">Sort destinations</label>
+              <select class="vl-select" id="dest-sort">
+                <option value="recommended">Sort: Recommended</option>
+                <option value="budget-low">Budget: Low to High</option>
+                <option value="budget-high">Budget: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+
+            <button type="button" class="vl-btn vl-btn-outline" id="dest-clear-btn">Clear Filters</button>
+          </form>
+        </div>
+
+        <div class="hm-dest-grid" id="dest-grid"></div>
+
+        <div class="vl-empty" id="dest-empty" hidden>
+          <h3>No matching destinations found</h3>
+          <p>Try clearing your filters or searching for another country, city, or travel style.</p>
+          <button type="button" class="vl-btn vl-btn-navy" id="dest-empty-reset">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Details Modal -->
+  <div class="vl-modal" id="dest-modal" role="dialog" aria-modal="true" aria-labelledby="dest-modal-title">
+    <div class="vl-modal-panel">
+      <button type="button" class="vl-modal-close" id="dest-modal-close" aria-label="Close destination details">&times;</button>
+      <div class="hm-dialog-hero" id="dest-modal-image"></div>
+      <div class="hm-dialog-body">
+        <p class="vl-eyebrow" id="dest-modal-category"></p>
+        <h2 id="dest-modal-title"></h2>
+        <p id="dest-modal-desc" style="color:var(--vl-charcoal);"></p>
+        <div class="hm-dialog-meta" id="dest-modal-meta"></div>
+        <h3 style="font-size:18px;margin-bottom:6px;">Popular Attractions</h3>
+        <div class="hm-dialog-attractions" id="dest-modal-attractions"></div>
+        <div class="hm-dialog-actions" id="dest-modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

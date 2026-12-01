@@ -1,271 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Voyage Luxe | Budget Planner</title>
-
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/budget.css">
-
-    <script src="js/home.js" defer></script>
-    <script src="js/budget.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your complete travel budget with instant category breakdowns, per-person costs, and automatic hotel booking sync on Voyage Luxe.">
+  <title>Budget Calculator | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/budget.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/budget.js" defer></script>
 </head>
+<body data-page="budget">
+  <a class="vl-skip-link" href="#calculator">Skip to budget calculator</a>
+  <header id="vl-header"></header>
 
-<body>
-<header class="hm-header">
-    <div class="hm-container hm-header-inner">
+  <main id="main-content">
+    <section class="vl-page-hero">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Travel Smarter, Spend Wiser</p>
+        <h1>Journey <em>Budget</em> Calculator</h1>
+        <p>
+          Estimate transport, hotel stays, dining, activities, shopping, and incidental costs with instant
+          per-person, per-day, and percentage breakdowns.
+        </p>
+      </div>
+    </section>
 
-        <a class="hm-brand" href="index.html">
-            <img src="images/brand-mark.svg" alt="" width="34" height="34">
-            <span>voyage<span class="hm-brand-light">luxe</span></span>
-        </a>
-
-        <button class="hm-menu-toggle" type="button"
-            aria-expanded="false"
-            aria-controls="primary-navigation"
-            aria-label="Open navigation">
-            <span></span><span></span><span></span>
-        </button>
-
-        <nav class="hm-navigation" id="primary-navigation">
-
-            <a class="hm-nav-link" href="index.html">Home</a>
-            <a class="hm-nav-link" href="index.html#destinations">Explore destinations</a>
-            <a class="hm-nav-link" href="trip-planner.html">Trip planner</a>
-            <a class="hm-nav-link hm-nav-active" href="budget.html">Budget</a>
-            <a class="hm-nav-link" href="schedule.html">Schedule</a>
-            <a class="hm-nav-link" href="hotels.html">Hotels</a>
-            <a class="hm-nav-link" href="travel-chef.html">Travel chef</a>
-            <a class="hm-nav-link" href="response.html">Contact</a>
-            <a class="hm-nav-link hm-profile-link" href="response.html">
-                Login / Profile
-            </a>
-
-        </nav>
-    </div>
-</header>
-
-
-<main class="budget-page">
-
-    <section class="budget-hero">
-
-        <div class="budget-hero-content">
-
-            <span class="budget-eyebrow">
-                ✦ TRAVEL SMARTER, SPEND WISER
+    <section class="vl-section vl-section-cream" id="calculator">
+      <div class="vl-container">
+        <div class="bg-sync-bar" id="bg-sync-bar">
+          <div>
+            <strong style="display:block;font-size:14px;">Connected Trip Sync</strong>
+            <span id="bg-sync-info" style="font-size:13px;color:var(--vl-muted);">
+              No hotel selected yet — select a hotel or enter costs manually below.
             </span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="vl-btn vl-btn-sm vl-btn-gold" id="bg-sync-hotel-btn">Sync Selected Hotel / Booking</button>
+            <a href="trip-planner.html" class="vl-btn vl-btn-sm vl-btn-outline">Go to Trip Planner</a>
+          </div>
+        </div>
 
-            <h1>Your Journey.<br>
-                <span>Your Budget.</span>
-            </h1>
-
-            <p>
-                Every great journey deserves a thoughtful plan.
-                Organize your travel expenses and discover
-                how far your budget can take you.
+        <div class="bg-layout">
+          <div class="vl-card bg-panel">
+            <p class="vl-eyebrow">01 / Expense Inputs</p>
+            <h2 style="font-size:28px;margin-bottom:6px;">Where Will Your Budget Go?</h2>
+            <p style="font-size:13px;color:var(--vl-muted);margin:0 0 22px;">
+              Calculations update automatically as you type. Empty optional fields are treated as ₹0.
             </p>
 
-            <a href="#calculator" class="budget-start-btn">
-                Plan My Budget <span>↗</span>
-            </a>
+            <form id="budgetForm" novalidate>
+              <div class="vl-field">
+                <label class="vl-label" for="bgDestination">Destination</label>
+                <input class="vl-input" type="text" id="bgDestination" list="bgDestinationOptions" placeholder="e.g. Jaipur, Kyoto, Amalfi Coast">
+                <datalist id="bgDestinationOptions"></datalist>
+              </div>
 
-        </div>
+              <div class="bg-fields-grid">
+                <div class="vl-field">
+                  <label class="vl-label" for="travellers">Number of Travellers *</label>
+                  <input class="vl-input" type="number" id="travellers" min="1" step="1" value="2" required>
+                </div>
 
-        <div class="budget-hero-art">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
+                <div class="vl-field">
+                  <label class="vl-label" for="days">Number of Days / Nights *</label>
+                  <input class="vl-input" type="number" id="days" min="1" step="1" value="4" required>
+                </div>
+              </div>
 
-            <div class="travel-globe">✈</div>
+              <div class="bg-fields-grid">
+                <div class="vl-field">
+                  <label class="vl-label" for="transport">✈ Transportation Cost</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="transport" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
 
-            <div class="floating-note note-one">
-                <span>✦</span> Travel Smart
+                <div class="vl-field">
+                  <label class="vl-label" for="hotel">⌂ Hotel &amp; Stay Cost</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="hotel" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="food">♨ Food &amp; Dining Cost</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="food" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="activities">✧ Activities &amp; Tours</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="activities" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="shopping">◈ Shopping &amp; Souvenirs</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="shopping" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
+
+                <div class="vl-field">
+                  <label class="vl-label" for="other">◇ Other / Contingency</label>
+                  <div class="bg-currency-wrap">
+                    <span class="bg-currency-symbol">₹</span>
+                    <input class="vl-input" type="number" id="other" min="0" step="100" placeholder="0">
+                  </div>
+                </div>
+              </div>
+
+              <p class="vl-error" id="errorMessage" role="alert"></p>
+
+              <div class="bg-actions">
+                <button type="submit" class="vl-btn vl-btn-gold" id="calculateBtn" style="flex:1;">Recalculate &amp; Save Budget</button>
+                <button type="button" class="vl-btn vl-btn-outline" id="resetBtn">Reset Budget ↻</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="vl-card-navy bg-summary-card" aria-label="Budget summary">
+            <p class="vl-eyebrow">02 / Price Summary</p>
+            <h2 style="font-size:26px;color:var(--vl-white);margin:0;">Journey Cost Overview</h2>
+            <p id="bg-summary-dest" style="font-size:13px;color:var(--vl-muted-light);margin:4px 0 0;">All Expenses</p>
+
+            <div class="bg-total-box">
+              <span>Estimated Total Budget</span>
+              <h2 id="totalBudget">₹0</h2>
+              <div class="bg-metric-row">
+                <span>Travellers</span>
+                <strong id="travellerCount">2</strong>
+              </div>
+              <div class="bg-metric-row">
+                <span>Days / Nights</span>
+                <strong id="dayCount">4</strong>
+              </div>
+              <div class="bg-metric-row">
+                <span>Per Person Cost</span>
+                <strong id="perPerson">₹0</strong>
+              </div>
+              <div class="bg-metric-row">
+                <span>Per Day Cost</span>
+                <strong id="perDay">₹0</strong>
+              </div>
+              <div class="bg-metric-row" style="border-bottom:0;">
+                <span>Per Person / Day</span>
+                <strong id="perPersonDay">₹0</strong>
+              </div>
             </div>
 
-            <div class="floating-note note-two">
-                <span>₹</span> Spend Wise
+            <div class="bg-breakdown">
+              <h3>Category Breakdown</h3>
+              <div id="bg-breakdown-bars"></div>
             </div>
-        </div>
 
+            <div class="bg-insight" id="budgetMessage">
+              ✦ Add your estimated expenses to see your live breakdown.
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
+  </main>
 
-
-    <section class="budget-calculator" id="calculator">
-
-        <div class="budget-section-heading">
-            <span>YOUR TRAVEL FINANCES</span>
-            <h2>Build Your <em>Budget</em></h2>
-            <p>Enter your estimated expenses to calculate your journey cost.</p>
-        </div>
-
-
-        <div class="budget-layout">
-            <div class="budget-input-panel">
-                <div class="panel-heading">
-                    <div>
-                        <span class="panel-label">01 / EXPENSE DETAILS</span>
-                        <h3>Where will your money go?</h3>
-                    </div>
-                    <span class="panel-icon">✦</span>
-                </div>
-
-
-                <div class="budget-fields">
-                    <div class="budget-field">
-                        <label for="transport">✈ Transportation</label>
-                        <div class="input-wrapper">
-                            <span>₹</span>
-                            <input type="number" id="transport"
-                                placeholder="Enter amount" min="0">
-                        </div>
-                    </div>
-
-                    <div class="budget-field">
-                        <label for="hotel">⌂ Hotel & Accommodation</label>
-                        <div class="input-wrapper">
-                            <span>₹</span>
-                            <input type="number" id="hotel"
-                                placeholder="Enter amount" min="0">
-                        </div>
-                    </div>
-
-                    <div class="budget-field">
-                        <label for="food">♨ Food & Dining</label>
-                        <div class="input-wrapper">
-                            <span>₹</span>
-                            <input type="number" id="food"
-                                placeholder="Enter amount" min="0">
-                        </div>
-                    </div>
-
-                    <div class="budget-field">
-                        <label for="activities">✧ Activities & Experiences</label>
-                        <div class="input-wrapper">
-                            <span>₹</span>
-                            <input type="number" id="activities"
-                                placeholder="Enter amount" min="0">
-                        </div>
-                    </div>
-
-                    <div class="budget-field">
-                        <label for="other">◇ Other Expenses</label>
-                        <div class="input-wrapper">
-                            <span>₹</span>
-                            <input type="number" id="other"
-                                placeholder="Enter amount" min="0">
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <div class="travel-details">
-
-                    <div class="budget-field">
-                        <label for="travellers">Travellers</label>
-                        <input type="number" id="travellers"
-                            value="1" min="1">
-                    </div>
-
-                    <div class="budget-field">
-                        <label for="days">Travel Days</label>
-                        <input type="number" id="days"
-                            value="1" min="1">
-                    </div>
-
-                </div>
-
-
-                <div class="budget-actions">
-                    <button type="button" id="calculateBtn">
-                        Calculate Budget ↗
-                    </button>
-
-                    <button type="button" id="resetBtn">
-                        Reset ↻
-                    </button>
-                </div>
-
-                <p class="budget-error" id="errorMessage"></p>
-
-            </div>
-
-
-            <!-- SUMMARY PANEL -->
-            <div class="budget-summary-panel">
-
-                <span class="panel-label">02 / YOUR TRAVEL SUMMARY</span>
-
-                <h3>Journey Cost Overview</h3>
-
-                <p class="summary-description">
-                    A clearer picture of your estimated travel expenses.
-                </p>
-
-                <div class="total-box">
-
-                    <span>ESTIMATED TOTAL BUDGET</span>
-
-                    <h2 id="totalBudget">₹0</h2>
-
-                    <div class="total-divider"></div>
-
-                    <div class="total-small">
-                        <span>Travellers</span>
-                        <strong id="travellerCount">1</strong>
-                    </div>
-
-                    <div class="total-small">
-                        <span>Travel Days</span>
-                        <strong id="dayCount">1</strong>
-                    </div>
-
-                </div>
-
-
-                <div class="summary-results">
-
-                    <div class="result-row">
-                        <span>Per Person</span>
-                        <strong id="perPerson">₹0</strong>
-                    </div>
-
-                    <div class="result-row">
-                        <span>Per Day</span>
-                        <strong id="perDay">₹0</strong>
-                    </div>
-
-                    <div class="result-row">
-                        <span>Per Person / Day</span>
-                        <strong id="perPersonDay">₹0</strong>
-                    </div>
-
-                </div>
-
-
-                <div class="budget-message" id="budgetMessage">
-                    ✦ Your journey starts with a smart plan.
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <footer class="budget-footer">
-        <div>
-            <span>voyage<span class="footer-light">luxe</span></span>
-            <p>Travel beautifully. Plan thoughtfully.</p>
-        </div>
-
-        <p>© 2026 Voyage Luxe. All Rights Reserved.</p>
-    </footer>
-
-</main>
-
+  <footer id="vl-footer"></footer>
 </body>
 </html>

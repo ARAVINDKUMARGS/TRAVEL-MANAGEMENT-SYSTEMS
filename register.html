@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register a demo traveler account on Voyage Luxe.">
+  <title>Register | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-page="register">
+  <a class="vl-skip-link" href="#register-card">Skip to registration form</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero" style="padding:48px 0 42px;">
+      <div class="vl-container">
+        <p class="vl-eyebrow">Join Voyage Luxe</p>
+        <h1>Create Traveler <em>Account</em></h1>
+        <p>Save your profile details locally to pre-fill bookings and keep track of your plans.</p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream">
+      <div class="vl-container ac-auth-wrap">
+        <div class="vl-card ac-card" id="register-card">
+          <div class="vl-notice" style="margin-bottom:20px;">
+            <strong>Demo Storage Notice:</strong> Registration runs completely in your browser using <code>localStorage</code> and client-side SHA-256 hashing. Do not reuse real sensitive passwords.
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="vl-field">
+              <label class="vl-label" for="regName">Full Name *</label>
+              <input class="vl-input" type="text" id="regName" placeholder="e.g. Kavya Rao" autocomplete="name" required>
+              <p class="vl-error" id="regNameError"></p>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="regEmail">Email Address *</label>
+              <input class="vl-input" type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required>
+              <p class="vl-error" id="regEmailError"></p>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="regPhone">Phone Number (Optional)</label>
+              <input class="vl-input" type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel">
+              <p class="vl-error" id="regPhoneError"></p>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="regPassword">Password *</label>
+              <div class="ac-password-wrap">
+                <input class="vl-input" type="password" id="regPassword" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+                <button type="button" class="ac-toggle-pw" data-toggle-pw="regPassword">Show</button>
+              </div>
+              <div class="ac-strength-bar" aria-hidden="true">
+                <div class="ac-strength-fill" id="pwStrengthFill"></div>
+              </div>
+              <small id="pwStrengthText" style="font-size:12px;color:var(--vl-muted);">
+                Use at least 8 characters with uppercase, lowercase, numbers, or symbols.
+              </small>
+              <p class="vl-error" id="regPasswordError"></p>
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="regConfirm">Confirm Password *</label>
+              <div class="ac-password-wrap">
+                <input class="vl-input" type="password" id="regConfirm" placeholder="Re-enter password" autocomplete="new-password" required>
+                <button type="button" class="ac-toggle-pw" data-toggle-pw="regConfirm">Show</button>
+              </div>
+              <p class="vl-error" id="regConfirmError"></p>
+            </div>
+
+            <div class="vl-notice vl-notice-error" id="registerFormError" hidden style="margin-bottom:14px;"></div>
+
+            <button type="submit" class="vl-btn vl-btn-gold" style="width:100%;">Create Demo Account →</button>
+          </form>
+
+          <p style="margin:20px 0 0;text-align:center;font-size:13.5px;color:var(--vl-muted);">
+            Already registered? <a href="login.html" style="color:var(--vl-navy);font-weight:600;text-decoration:underline;">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* ==========================================================
+   VOYAGE LUXE — CONTACT, RESPONSE & FEEDBACK STYLES (AFREEN)
+   ========================================================== */
+
+.ct-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ct-info-card {
+  padding: 28px 20px;
+  text-align: center;
+  transition: transform var(--vl-transition), border-color var(--vl-transition);
+}
+
+.ct-info-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vl-gold);
+}
+
+.ct-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(214, 179, 106, 0.18);
+  color: var(--vl-gold-dark);
+  font-size: 22px;
+}
+
+.ct-info-card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.ct-info-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--vl-muted);
+}
+
+.ct-form-shell {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  overflow: hidden;
+  border-radius: var(--vl-radius-lg);
+}
+
+.ct-visual {
+  position: relative;
+  min-height: 440px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--vl-white);
+  background:
+    linear-gradient(0deg, rgba(11, 19, 38, 0.9), rgba(11, 19, 38, 0.35)),
+    url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85") center/cover;
+}
+
+.ct-visual h2 {
+  font-size: 38px;
+  margin: 0 0 10px;
+}
+
+.ct-visual p {
+  margin: 0;
+  color: var(--vl-muted-light);
+  font-size: 14px;
+}
+
+.ct-form-body {
+  padding: 36px;
+}
+
+.ct-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ct-feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.ct-stars {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.ct-star-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #d5dbe6;
+  background: var(--vl-cream);
+  color: #9ba5b7;
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.ct-star-btn:hover,
+.ct-star-btn.is-selected {
+  background: var(--vl-navy);
+  border-color: var(--vl-gold);
+  color: var(--vl-gold);
+  transform: scale(1.06);
+}
+
+.ct-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ct-feedback-item {
+  padding: 20px;
+}
+
+.ct-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.ct-faq-item {
+  background: var(--vl-white);
+  border: 1px solid var(--vl-soft-gray);
+  border-radius: var(--vl-radius-sm);
+  padding: 16px 20px;
+}
+
+.ct-faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--vl-ink);
+}
+
+.ct-faq-item p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--vl-muted);
+}
+
+@media (max-width: 960px) {
+  .ct-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ct-form-shell,
+  .ct-feedback-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-visual {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ct-cards-grid,
+  .ct-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-form-body {
+    padding: 24px 18px;
+  }
+}

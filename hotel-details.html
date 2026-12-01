@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inspect hotel gallery, facilities, room choices, check-in/out timings, and book your room directly on Voyage Luxe.">
+  <title>Hotel Details | Voyage Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/hotels.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/hotels.js" defer></script>
+</head>
+<body data-page="hotel-details">
+  <a class="vl-skip-link" href="#main-content">Skip to hotel details</a>
+  <header id="vl-header"></header>
+
+  <main id="main-content">
+    <section class="vl-page-hero" style="padding:44px 0 38px;">
+      <div class="vl-container">
+        <a href="hotels.html" class="vl-btn vl-btn-sm vl-btn-outline-light" style="margin-bottom:16px;">← Back to All Hotels</a>
+        <p class="vl-eyebrow" id="hd-type-eyebrow">Luxury Stay</p>
+        <h1 id="hd-name">Hotel Details</h1>
+        <p id="hd-location"></p>
+      </div>
+    </section>
+
+    <section class="vl-section vl-section-cream" style="padding-top:40px;">
+      <div class="vl-container">
+        <div class="vl-notice" style="margin-bottom:24px;">
+          <strong>Demo Property Notice:</strong> Room rates, capacities, and availability shown below are curated sample data for demonstration.
+        </div>
+
+        <div class="ht-details-layout">
+          <div>
+            <div class="ht-gallery">
+              <img class="ht-gallery-main" id="hd-main-img" src="" alt="Hotel main view">
+              <div class="ht-gallery-thumbs" id="hd-thumbs"></div>
+            </div>
+
+            <div class="vl-card ht-detail-card">
+              <h2 style="font-size:28px;margin-bottom:8px;">About This Property</h2>
+              <div class="ht-meta-pills" id="hd-meta-pills"></div>
+              <p id="hd-description" style="color:var(--vl-charcoal);line-height:1.8;"></p>
+
+              <h3 style="font-size:22px;margin:26px 0 12px;">Hotel Facilities</h3>
+              <div class="ht-amenities" id="hd-amenities"></div>
+
+              <h3 style="font-size:22px;margin:26px 0 6px;">Select Your Room Type</h3>
+              <p style="font-size:13px;color:var(--vl-muted);margin:0;">
+                Choose a room below to calculate your stay cost and proceed to the Trip Planner.
+              </p>
+              <div class="ht-room-list" id="hd-room-list"></div>
+            </div>
+          </div>
+
+          <aside class="vl-card-navy ht-booking-sidebar" aria-label="Room selection and booking">
+            <p class="vl-eyebrow">Reservation Summary</p>
+            <h2 style="font-size:26px;margin:0 0 6px;color:var(--vl-white);">Configure Your Stay</h2>
+            <p style="font-size:13px;color:var(--vl-muted-light);margin:0 0 18px;">
+              Your selected hotel and room will transfer automatically to the Trip Planner.
+            </p>
+
+            <div class="vl-field">
+              <label class="vl-label" for="hd-checkin" style="color:var(--vl-muted-light);">Check-in Date</label>
+              <input class="vl-input" type="date" id="hd-checkin">
+            </div>
+
+            <div class="vl-field">
+              <label class="vl-label" for="hd-checkout" style="color:var(--vl-muted-light);">Check-out Date</label>
+              <input class="vl-input" type="date" id="hd-checkout">
+            </div>
+
+            <p class="vl-error" id="hd-date-error" style="color:#ff9c9c;"></p>
+
+            <div class="ht-selected-summary" id="hd-summary-box"></div>
+
+            <button type="button" class="vl-btn vl-btn-gold" style="width:100%;margin-bottom:10px;" id="hd-book-btn">
+              Book Selected Room →
+            </button>
+            <button type="button" class="vl-btn vl-btn-outline-light" style="width:100%;" id="hd-save-btn">
+              Save Selection for Later
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="vl-footer"></footer>
+</body>
+</html>

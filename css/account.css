@@ -1,0 +1,186 @@
+/* ==========================================================
+   VOYAGE LUXE — AUTH, PROFILE & BOOKING HISTORY STYLES
+   ========================================================== */
+
+.ac-auth-wrap {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.ac-card {
+  padding: 32px;
+}
+
+.ac-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ac-password-wrap input {
+  padding-right: 76px;
+}
+
+.ac-toggle-pw {
+  position: absolute;
+  right: 10px;
+  border: 1px solid #d5dbe6;
+  border-radius: 4px;
+  background: var(--vl-cream);
+  color: var(--vl-ink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.ac-strength-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vl-soft-gray);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.ac-strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.ac-profile-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.ac-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--vl-gold);
+  color: var(--vl-midnight);
+  font-family: var(--vl-display-font);
+  font-size: 28px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.ac-stat-list {
+  margin-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ac-stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+/* Booking History */
+.bk-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bk-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #d5dbe6;
+  background: var(--vl-white);
+  color: var(--vl-charcoal);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bk-tab.is-active {
+  background: var(--vl-navy);
+  border-color: var(--vl-navy);
+  color: var(--vl-gold);
+}
+
+.bk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bk-card {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.5fr auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.bk-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--vl-soft-gray);
+}
+
+.bk-meta-grid small {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vl-muted);
+}
+
+.bk-meta-grid strong {
+  font-size: 13.5px;
+  color: var(--vl-ink);
+}
+
+.bk-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .ac-profile-grid,
+  .bk-card {
+    grid-template-columns: 1fr;
+  }
+
+  .bk-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .bk-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ac-card {
+    padding: 22px 18px;
+  }
+
+  .bk-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
