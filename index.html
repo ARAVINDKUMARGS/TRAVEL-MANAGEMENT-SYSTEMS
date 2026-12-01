@@ -1,879 +1,220 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOYAGELUXE | Hotels</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --navy:#101c32;
-  --navy2:#1c2c49;
-  --gold:#d6b875;
-  --ivory:#f7f5ef;
-  --white:#ffffff;
-  --text:#303746;
-  --muted:#858995;
-}
-
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  font-family:'Poppins',sans-serif;
-  background:var(--ivory);
-  color:var(--text);
-}
-
-html{scroll-behavior:smooth}
-
-header{
-  background:var(--navy);
-  color:white;
-  padding:22px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo{
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  color:var(--gold);
-  letter-spacing:1px;
-}
-
-nav a{
-  color:#eee;
-  text-decoration:none;
-  margin-left:25px;
-  font-size:13px;
-}
-
-nav a:hover{color:var(--gold)}
-
-.hero{
-  min-height:480px;
-  padding:85px 8% 120px;
-  color:white;
-  background:
-  linear-gradient(90deg,rgba(9,17,32,.95),rgba(9,17,32,.65)),
-  url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1800&q=85');
-  background-size:cover;
-  background-position:center;
-}
-
-.tagline{
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:12px;
-  margin-bottom:22px;
-}
-
-.hero h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(40px,6vw,68px);
-  line-height:1.15;
-  max-width:650px;
-  margin-bottom:20px;
-}
-
-.hero p{
-  color:#e0e1e6;
-  max-width:600px;
-  font-size:14px;
-  line-height:1.8;
-}
-
-.search-box{
-  width:86%;
-  max-width:1150px;
-  margin:-55px auto 75px;
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  box-shadow:0 12px 40px #101c3218;
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr auto;
-  gap:18px;
-  position:relative;
-}
-
-.field label{
-  display:block;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:1px;
-  margin-bottom:10px;
-  color:var(--navy);
-}
-
-.field input{
-  width:100%;
-  border:0;
-  border-bottom:1px solid #ddd;
-  padding:10px 3px;
-  outline:none;
-  font-family:inherit;
-  font-size:13px;
-  background:white;
-}
-
-.btn{
-  background:var(--navy);
-  color:white;
-  border:1px solid var(--navy);
-  padding:13px 25px;
-  border-radius:4px;
-  cursor:pointer;
-  font-family:inherit;
-  transition:.3s;
-}
-
-.btn:hover{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--navy);
-}
-
-.container{
-  width:86%;
-  max-width:1200px;
-  margin:auto;
-}
-
-.section-heading{
-  margin-bottom:30px;
-}
-
-.section-heading span{
-  color:#a48b56;
-  letter-spacing:5px;
-  font-size:11px;
-}
-
-.section-heading h2{
-  font-family:'Playfair Display',serif;
-  font-size:38px;
-  color:var(--navy);
-  margin:10px 0;
-}
-
-.section-heading p{
-  color:var(--muted);
-  font-size:13px;
-}
-
-.filters{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
-}
-
-.filter-btn{
-  border:1px solid #ddd;
-  background:transparent;
-  padding:10px 20px;
-  border-radius:30px;
-  cursor:pointer;
-  font-family:inherit;
-  font-size:12px;
-  transition:.3s;
-}
-
-.filter-btn:hover,
-.filter-btn.active{
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-
-.filters select{
-  padding:10px 14px;
-  border:1px solid #ddd;
-  background:white;
-  border-radius:5px;
-  font-family:inherit;
-  font-size:12px;
-  outline:none;
-}
-
-#priceFilter{margin-left:auto}
-
-.hotel-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-  margin-bottom:80px;
-}
-
-.hotel-card{
-  background:white;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 5px 25px #101c3210;
-  transition:.3s;
-}
-
-.hotel-card:hover{
-  transform:translateY(-7px);
-  box-shadow:0 15px 35px #101c3220;
-}
-
-.hotel-image{
-  height:220px;
-  position:relative;
-  overflow:hidden;
-}
-
-.hotel-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.5s;
-}
-
-.hotel-card:hover .hotel-image img{
-  transform:scale(1.06);
-}
-
-.hotel-type{
-  position:absolute;
-  top:15px;
-  left:15px;
-  background:var(--gold);
-  color:var(--navy);
-  padding:6px 12px;
-  font-size:10px;
-  border-radius:3px;
-  font-weight:600;
-}
-
-.hotel-info{padding:22px}
-
-.hotel-info h3{
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  color:var(--navy);
-  margin-bottom:8px;
-}
-
-.location{
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:14px;
-}
-
-.rating{
-  color:#b28b39;
-  font-size:13px;
-  margin-bottom:15px;
-}
-
-.hotel-bottom{
-  border-top:1px solid #eee;
-  padding-top:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.price strong{
-  color:var(--navy);
-  font-size:21px;
-}
-
-.price small{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.details-btn{
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--navy);
-  padding:10px 15px;
-  cursor:pointer;
-  border-radius:3px;
-  font-family:inherit;
-  font-size:11px;
-  transition:.3s;
-}
-
-.details-btn:hover{
-  background:var(--gold);
-}
-
-.no-results{
-  grid-column:1/-1;
-  text-align:center;
-  padding:50px 15px;
-  color:var(--muted);
-  background:white;
-  border-radius:8px;
-}
-
-footer{
-  background:var(--navy);
-  color:#ddd;
-  padding:35px 7%;
-  text-align:center;
-  font-size:12px;
-}
-
-footer .logo{margin-bottom:10px}
-
-/* HOTEL DETAILS MODAL */
-
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  background:#080f1ddc;
-  padding:25px;
-  overflow-y:auto;
-}
-
-.modal-content{
-  max-width:850px;
-  margin:35px auto;
-  background:white;
-  border-radius:10px;
-  overflow:hidden;
-  position:relative;
-  animation:appear .3s ease;
-}
-
-@keyframes appear{
-  from{transform:translateY(20px);opacity:0}
-  to{transform:translateY(0);opacity:1}
-}
-
-.close{
-  position:absolute;
-  right:18px;
-  top:15px;
-  background:var(--navy);
-  color:white;
-  border:0;
-  width:35px;
-  height:35px;
-  border-radius:50%;
-  font-size:22px;
-  cursor:pointer;
-  z-index:5;
-}
-
-.modal-gallery{
-  display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:5px;
-  height:300px;
-}
-
-.modal-gallery img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.gallery-side{
-  display:grid;
-  grid-template-rows:1fr 1fr;
-  gap:5px;
-  min-height:0;
-}
-
-.modal-body{padding:30px}
-
-.modal-body h2{
-  font-family:'Playfair Display',serif;
-  font-size:32px;
-  color:var(--navy);
-  margin-bottom:8px;
-}
-
-.modal-body p{
-  font-size:13px;
-  color:#707785;
-  line-height:1.8;
-  margin:12px 0;
-}
-
-.modal-body h3{
-  font-family:'Playfair Display',serif;
-  color:var(--navy);
-  margin:25px 0 12px;
-}
-
-.amenities{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.amenities span{
-  background:var(--ivory);
-  padding:10px 14px;
-  font-size:11px;
-  border-radius:4px;
-}
-
-.room-box{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:16px;
-  border:1px solid #eee;
-  margin-top:10px;
-  border-radius:5px;
-}
-
-.room-box strong{color:var(--navy)}
-.room-box small{display:block;color:var(--muted);margin-top:5px}
-
-.room-box button{
-  background:var(--navy);
-  color:white;
-  border:0;
-  padding:10px 15px;
-  border-radius:3px;
-  cursor:pointer;
-}
-
-@media(max-width:900px){
-  .hotel-grid{grid-template-columns:repeat(2,1fr)}
-  .search-box{grid-template-columns:1fr 1fr}
-}
-
-@media(max-width:600px){
-  header{padding:18px 5%;flex-wrap:wrap;gap:15px}
-  .logo{font-size:23px}
-  nav a{margin-left:10px;font-size:11px}
-  .hero{padding:65px 6% 100px}
-  .search-box{
-    width:90%;
-    grid-template-columns:1fr;
-    margin-top:-45px;
-  }
-  .container{width:90%}
-  .hotel-grid{grid-template-columns:1fr}
-  .section-heading h2{font-size:31px}
-  .filters select{width:100%}
-  #priceFilter{margin-left:0}
-  .modal-gallery{height:210px}
-  .modal-body{padding:20px}
-  .modal-body h2{font-size:26px}
-  .room-box{align-items:flex-start;flex-direction:column}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner | Contact</title>
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-  <div class="logo">VOYAGELUXE.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#hotels">Hotels</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#" class="logo">
+        <span class="plane">✈</span>
+        <span>Travel Planner
+            <small>Explore • Plan • Discover</small>
+        </span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Destinations</a>
+        <a href="#">Packages</a>
+        <a href="#contact" class="active">Contact</a>
+    </div>
+
+    <a href="#contact-form" class="nav-button">✈ Plan Your Trip</a>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Let's Plan<br>
+            Your Next <span>Adventure</span>
+        </h1>
+        <p>Have questions or feedback? We'd love to hear from you!</p>
+        <div class="hero-line">━━━━━━ ✈</div>
+    </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="tagline">THE ART OF LUXURY TRAVEL</div>
-  <h1>Find Your Perfect Place to Stay.</h1>
-  <p>Discover extraordinary stays, breathtaking views and unforgettable hospitality. Your next beautiful journey begins here.</p>
+<!-- CONTACT INFORMATION -->
+<section class="contact-section" id="contact">
+
+    <div class="section-heading">
+        <h2>Get In Touch</h2>
+        <p>Reach out to us through any of the following:</p>
+    </div>
+
+    <div class="contact-cards">
+
+        <div class="contact-card">
+            <div class="icon">✉</div>
+            <h3>Email Us</h3>
+            <p>hello@travelplanner.com</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="icon">☎</div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="icon">📍</div>
+            <h3>Our Office</h3>
+            <p>123 Travel Street,<br>New Delhi, India</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="icon">◷</div>
+            <h3>Working Hours</h3>
+            <p>Mon – Sat: 9AM – 9PM</p>
+        </div>
+
+    </div>
 </section>
 
-<section class="search-box">
-  <div class="field">
-    <label>DESTINATION / HOTEL</label>
-    <input type="text" id="destination" placeholder="Where do you want to stay?">
-  </div>
+<!-- CONTACT FORM -->
+<section class="contact-form-section" id="contact-form">
 
-  <div class="field">
-    <label>CHECK-IN</label>
-    <input type="date" id="checkin">
-  </div>
+    <div class="travel-image">
+        <div class="image-text">
+            <h2>Travel<br>More</h2>
+            <p>Explore the world with us.</p>
+        </div>
+    </div>
 
-  <div class="field">
-    <label>CHECK-OUT</label>
-    <input type="date" id="checkout">
-  </div>
+    <div class="form-content">
+        <h2>Send Us a Message</h2>
+        <p>We'll get back to you as soon as possible.</p>
 
-  <button class="btn" onclick="searchHotels()">Search</button>
+        <form id="contactForm">
+
+            <div class="input-row">
+                <input type="text" id="name"
+                    placeholder="Full Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
+            </div>
+
+            <select id="subject" required>
+                <option value="">Select Subject</option>
+                <option>Travel Packages</option>
+                <option>Booking Assistance</option>
+                <option>Destination Information</option>
+                <option>Other</option>
+            </select>
+
+            <textarea id="message"
+                placeholder="Your Message..."
+                rows="5" required></textarea>
+
+            <button type="submit" class="gold-button">
+                ➤ Send Message
+            </button>
+
+            <p id="contactStatus" class="status"></p>
+
+        </form>
+    </div>
 </section>
 
-<main class="container" id="hotels">
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section">
 
-  <div class="section-heading">
-    <span>HANDPICKED FOR YOU</span>
-    <h2>Exceptional Hotels</h2>
-    <p>Experience comfort, elegance and unforgettable destinations.</p>
-  </div>
+    <div class="feedback-heading">
+        <h2>Your Feedback Matters</h2>
+        <p>Help us improve and share your experience with us.</p>
+    </div>
 
-  <div class="filters">
-    <button class="filter-btn active" data-type="All" onclick="setCategory('All',this)">All Hotels</button>
-    <button class="filter-btn" data-type="Luxury" onclick="setCategory('Luxury',this)">Luxury</button>
-    <button class="filter-btn" data-type="Resort" onclick="setCategory('Resort',this)">Resorts</button>
-    <button class="filter-btn" data-type="Budget Friendly" onclick="setCategory('Budget Friendly',this)">Budget Friendly</button>
+    <div class="feedback-container">
 
-    <select id="priceFilter" onchange="renderHotels()">
-      <option value="all">All Prices</option>
-      <option value="5000">Under ₹5,000</option>
-      <option value="10000">Under ₹10,000</option>
-      <option value="15000">Under ₹15,000</option>
-    </select>
+        <div class="rating-area">
+            <div class="stars" id="ratingStars">
+                <span data-rating="1">★</span>
+                <span data-rating="2">★</span>
+                <span data-rating="3">★</span>
+                <span data-rating="4">★</span>
+                <span data-rating="5">★</span>
+            </div>
 
-    <select id="sortFilter" onchange="renderHotels()">
-      <option value="recommended">Sort: Recommended</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-      <option value="rating">Top Rated</option>
-    </select>
-  </div>
+            <p id="ratingText">Rate Your Experience</p>
+        </div>
 
-  <div class="hotel-grid" id="hotelGrid"></div>
+        <form id="feedbackForm" class="feedback-form">
 
-</main>
+            <textarea id="feedbackMessage"
+                placeholder="Your Feedback..."
+                rows="3" required></textarea>
 
-<footer id="contact">
-  <div class="logo">VOYAGELUXE.</div>
-  <p>The Art of Luxury Travel</p>
-  <p style="margin-top:12px">© 2026 VOYAGELUXE. | The Traveller Planner Website</p>
+            <div class="feedback-row">
+                <input type="text" id="feedbackName"
+                    placeholder="Your Name" required>
+
+                <button type="submit" class="gold-button">
+                    ☆ Submit Feedback
+                </button>
+            </div>
+
+            <p id="feedbackStatus" class="status"></p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <div class="logo">
+                <span class="plane">✈</span>
+                <span>Travel Planner
+                    <small>Explore • Plan • Discover</small>
+                </span>
+            </div>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">Destinations</a>
+            <a href="#">Packages</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+            <h3>Contact Info</h3>
+            <p>✉ hello@travelplanner.com</p>
+            <p>☎ +91 98765 43210</p>
+            <p>📍 New Delhi, India</p>
+        </div>
+
+        <div>
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#">f</a>
+                <a href="#">◎</a>
+                <a href="#">▶</a>
+                <a href="#">in</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Travel Planner. All rights reserved.
+        | Travel More, Live More ✈
+    </div>
+
 </footer>
 
-<!-- HOTEL DETAILS MODAL -->
-
-<div class="modal" id="hotelModal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
-
-    <div class="modal-gallery">
-      <img id="mainImage" src="" alt="Hotel main view">
-      <div class="gallery-side">
-        <img id="sideImage1" src="" alt="Hotel view">
-        <img id="sideImage2" src="" alt="Hotel room">
-      </div>
-    </div>
-
-    <div class="modal-body">
-      <h2 id="detailName"></h2>
-      <div class="rating" id="detailRating"></div>
-      <div class="location" id="detailLocation"></div>
-
-      <p id="detailDescription"></p>
-
-      <h3>Hotel Facilities</h3>
-      <div class="amenities" id="detailAmenities"></div>
-
-      <h3>Available Room Types</h3>
-      <div id="roomList"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-const hotels = [
-{
- id:1,
- name:"The Royal Palace",
- location:"Jaipur, Rajasthan",
- type:"Luxury",
- price:8500,
- rating:4.9,
- image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=85"
- ],
- description:"Enjoy royal hospitality, elegant interiors, beautiful surroundings and a memorable luxury stay in Jaipur.",
- amenities:["Free Wi-Fi","Swimming Pool","Restaurant","Spa","Room Service","Parking"],
- rooms:[
-  {name:"Deluxe Room",price:8500},
-  {name:"Premium Suite",price:12500}
- ]
-},
-{
- id:2,
- name:"Ocean Pearl Resort",
- location:"Goa, India",
- type:"Resort",
- price:7200,
- rating:4.8,
- image:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=85"
- ],
- description:"Relax in a beautiful beachside resort with a peaceful atmosphere, refreshing pool and modern comfort.",
- amenities:["Beach Access","Swimming Pool","Free Wi-Fi","Restaurant","Bar","Parking"],
- rooms:[
-  {name:"Garden View Room",price:7200},
-  {name:"Sea View Suite",price:11000}
- ]
-},
-{
- id:3,
- name:"Mountain Escape",
- location:"Manali, Himachal Pradesh",
- type:"Luxury",
- price:9500,
- rating:4.9,
- image:"https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=85"
- ],
- description:"Wake up to mountain views and enjoy a peaceful retreat surrounded by nature and fresh air.",
- amenities:["Mountain View","Free Wi-Fi","Restaurant","Heating","Room Service","Parking"],
- rooms:[
-  {name:"Mountain View Room",price:9500},
-  {name:"Luxury Cottage",price:14500}
- ]
-},
-{
- id:4,
- name:"City Comfort Inn",
- location:"Varanasi, Uttar Pradesh",
- type:"Budget Friendly",
- price:2800,
- rating:4.5,
- image:"https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=85"
- ],
- description:"A comfortable and affordable stay with essential facilities, convenient location and welcoming service.",
- amenities:["Free Wi-Fi","Restaurant","Air Conditioning","Room Service","Parking"],
- rooms:[
-  {name:"Standard Room",price:2800},
-  {name:"Deluxe Room",price:3800}
- ]
-},
-{
- id:5,
- name:"Lakeview Grand",
- location:"Udaipur, Rajasthan",
- type:"Luxury",
- price:11500,
- rating:4.9,
- image:"https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=700&q=85"
- ],
- description:"Experience an elegant lakeside escape with stunning views, beautiful rooms and premium hospitality.",
- amenities:["Lake View","Swimming Pool","Spa","Restaurant","Free Wi-Fi","Room Service"],
- rooms:[
-  {name:"Lake View Room",price:11500},
-  {name:"Royal Suite",price:16500}
- ]
-},
-{
- id:6,
- name:"Green Valley Stay",
- location:"Rishikesh, Uttarakhand",
- type:"Resort",
- price:4500,
- rating:4.6,
- image:"https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=85",
- images:[
- "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1000&q=85",
- "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=700&q=85",
- "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=85"
- ],
- description:"A refreshing nature-inspired stay offering comfort, greenery and a relaxing atmosphere near the mountains.",
- amenities:["Garden","Free Wi-Fi","Restaurant","Yoga Space","Parking"],
- rooms:[
-  {name:"Garden Room",price:4500},
-  {name:"Premium Cottage",price:6500}
- ]
-}
-];
-
-let selectedCategory = "All";
-
-function formatPrice(price){
- return "₹" + price.toLocaleString("en-IN");
-}
-
-function renderHotels(){
- const grid = document.getElementById("hotelGrid");
- const search = document.getElementById("destination").value.toLowerCase().trim();
- const maxPrice = document.getElementById("priceFilter").value;
- const sort = document.getElementById("sortFilter").value;
-
- let filtered = hotels.filter(hotel=>{
-   const matchesSearch =
-    hotel.name.toLowerCase().includes(search) ||
-    hotel.location.toLowerCase().includes(search);
-
-   const matchesCategory =
-    selectedCategory === "All" || hotel.type === selectedCategory;
-
-   const matchesPrice =
-    maxPrice === "all" || hotel.price <= Number(maxPrice);
-
-   return matchesSearch && matchesCategory && matchesPrice;
- });
-
- if(sort === "low") filtered.sort((a,b)=>a.price-b.price);
- if(sort === "high") filtered.sort((a,b)=>b.price-a.price);
- if(sort === "rating") filtered.sort((a,b)=>b.rating-a.rating);
-
- grid.innerHTML = "";
-
- if(filtered.length === 0){
-  grid.innerHTML = `<div class="no-results">
-   <h3>No hotels found</h3>
-   <p>Try another destination or change your filters.</p>
-  </div>`;
-  return;
- }
-
- filtered.forEach(hotel=>{
-  grid.innerHTML += `
-   <article class="hotel-card">
-    <div class="hotel-image">
-     <img src="${hotel.image}" alt="${hotel.name}" loading="lazy">
-     <span class="hotel-type">${hotel.type}</span>
-    </div>
-    <div class="hotel-info">
-     <h3>${hotel.name}</h3>
-     <div class="location">⌖ ${hotel.location}</div>
-     <div class="rating">★ ${hotel.rating} / 5 &nbsp; | &nbsp; Guest Rating</div>
-     <div class="hotel-bottom">
-      <div class="price">
-       <strong>${formatPrice(hotel.price)}</strong>
-       <small>Starting price / night</small>
-      </div>
-      <button class="details-btn" onclick="showDetails(${hotel.id})">
-       View Details →
-      </button>
-     </div>
-    </div>
-   </article>
-  `;
- });
-}
-
-function setCategory(category,button){
- selectedCategory = category;
-
- document.querySelectorAll(".filter-btn").forEach(btn=>{
-  btn.classList.remove("active");
- });
-
- button.classList.add("active");
- renderHotels();
-}
-
-function searchHotels(){
- const checkin = document.getElementById("checkin").value;
- const checkout = document.getElementById("checkout").value;
-
- if(checkin && checkout && checkout <= checkin){
-  alert("Check-out date must be after check-in date.");
-  return;
- }
-
- renderHotels();
- document.getElementById("hotels").scrollIntoView({behavior:"smooth"});
-}
-
-function showDetails(id){
- const hotel = hotels.find(h=>h.id===id);
- if(!hotel) return;
-
- document.getElementById("mainImage").src = hotel.images[0];
- document.getElementById("sideImage1").src = hotel.images[1];
- document.getElementById("sideImage2").src = hotel.images[2];
-
- document.getElementById("detailName").textContent = hotel.name;
- document.getElementById("detailRating").textContent = "★ " + hotel.rating + " / 5";
- document.getElementById("detailLocation").textContent = "⌖ " + hotel.location;
- document.getElementById("detailDescription").textContent = hotel.description;
-
- document.getElementById("detailAmenities").innerHTML =
-  hotel.amenities.map(item=>`<span>✓ ${item}</span>`).join("");
-
- document.getElementById("roomList").innerHTML =
-  hotel.rooms.map((room,index)=>`
-   <div class="room-box">
-    <div>
-     <strong>${room.name}</strong>
-     <small>${formatPrice(room.price)} / night</small>
-    </div>
-    <button onclick="selectHotel(${hotel.id},${index})">Select Room</button>
-   </div>
-  `).join("");
-
- document.getElementById("hotelModal").style.display="block";
- document.body.style.overflow="hidden";
-}
-
-function closeModal(){
- document.getElementById("hotelModal").style.display="none";
- document.body.style.overflow="auto";
-}
-
-function selectHotel(hotelId,roomIndex){
- const hotel = hotels.find(h=>h.id===hotelId);
- const room = hotel.rooms[roomIndex];
-
- const selection = {
-  hotelId:hotel.id,
-  hotelName:hotel.name,
-  location:hotel.location,
-  roomName:room.name,
-  pricePerNight:room.price,
-  checkIn:document.getElementById("checkin").value,
-  checkOut:document.getElementById("checkout").value
- };
-
- try{
-  sessionStorage.setItem("selectedHotel",JSON.stringify(selection));
-  alert("Hotel and room selected successfully! Your selection is ready to connect with the main booking form.");
- }catch(error){
-  alert("Your browser could not save this selection.");
- }
-}
-
-document.getElementById("destination").addEventListener("input",renderHotels);
-
-document.getElementById("hotelModal").addEventListener("click",function(e){
- if(e.target===this) closeModal();
-});
-
-document.addEventListener("keydown",function(e){
- if(e.key==="Escape") closeModal();
-});
-
-// Set today's date as the minimum check-in date
-const today = new Date().toISOString().split("T")[0];
-document.getElementById("checkin").min = today;
-document.getElementById("checkout").min = today;
-
-document.getElementById("checkin").addEventListener("change",function(){
- document.getElementById("checkout").min = this.value;
-});
-
-renderHotels();
-</script>
-
+<script src="contact.js"></script>
 </body>
 </html>
